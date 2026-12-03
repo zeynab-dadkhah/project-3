@@ -10,11 +10,10 @@
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css">
     <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="../src/output.css">
 </head>
 
 <!-- رنگ هر تم اینجا تعریف شده:
-گروه اول = تم دیفالت 
+گروه اول = تم دیفالت
  گروه دوم (blue) تم ابی
  گروه سوم (green) = تم سبز
     -->
@@ -54,62 +53,74 @@
     [&.green]:[--sumbtn:transparent] [&.green]:[--foot:#164E45]
 ">
     <!-- Start Header -->
-    <header class="top mx-auto flex h-22 w-full max-w-360 items-center justify-between gap-3 bg-white px-40">
+    <header
+        class="top relative mx-auto flex h-23 w-full max-w-360 items-center justify-between gap-3 bg-white px-4 md:px-8 lg:h-22 xl:px-40">
 
-        <a href="#" class="logo block h-8 w-24">
+        <a href="#" class="logo block h-8 w-24 shrink-0">
             <img src="../asset/logo/Logo (1).png" alt="">
         </a>
 
-        <label class="search flex h-14 w-108.25 items-center gap-3 rounded-lg bg-(--search) px-4">
-            <i class="bi bi-search text-base text-(--nav)"></i>
-            <input type="search" placeholder="Search"
-                class="w-full  border-0 bg-transparent text-sm text-(--tx) outline-none placeholder:text-(--nav)">
-        </label>
+        <!-- دکمه همبرگری:  -->
+        <input id="menuToggle" type="checkbox" class="peer hidden">
+        <label for="menuToggle" class="burger cursor-pointer text-4xl text-(--tx) lg:hidden"><i
+                class="bi bi-list"></i></label>
 
-        <div class="links ">
-            <nav>
-                <ul class="flex gap-10 text-base text-(--nav)">
-                    <li><a href="#" class="on text-(--act)">Home</a></li>
-                    <li><a href="#" class="hover:text-(--act)">About</a></li>
-                    <li><a href="#" class="hover:text-(--act)">Contact Us</a></li>
-                    <li><a href="#" class="hover:text-(--act)">Blog</a></li>
-                </ul>
-            </nav>
+        <div
+            class="panel absolute inset-x-0 top-full z-20 hidden flex-col gap-6 bg-white p-4 shadow-lg peer-checked:flex md:px-8 lg:static lg:flex lg:flex-1 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:p-0 lg:shadow-none">
+
+            <label
+                class="search flex h-14 w-full items-center gap-3 rounded-lg bg-(--search) px-4 lg:max-w-108.25">
+                <i class="bi bi-search text-base text-(--nav)"></i>
+                <input type="search" placeholder="Search"
+                    class="w-full  border-0 bg-transparent text-sm text-(--tx) outline-none placeholder:text-(--nav)">
+            </label>
+
+            <div class="links lg:shrink-0">
+                <nav>
+                    <ul class="flex flex-col gap-4 text-base text-(--nav) lg:flex-row lg:gap-10">
+                        <li><a href="#" class="on text-(--act)">Home</a></li>
+                        <li><a href="#" class="hover:text-(--act)">About</a></li>
+                        <li><a href="#" class="hover:text-(--act)">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-(--act)">Blog</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <ul class="icons  flex items-center gap-7 text-2xl text-(--tx) lg:shrink-0">
+                <li><a href="#" class="fav"><i class="bi bi-heart"></i></a></li>
+                <li><a href="#" class="cart"><i class="bi bi-cart2"></i></a></li>
+                <li><a href="#" class="user"><i class="bi bi-person"></i></a></li>
+                <li class="dropdown dropdown-end">
+                    <div tabindex="0" role="button" class="btn btn-sm">
+                        Theme
+                        <svg width="12px" height="12px" class="inline-block h-2 w-2 fill-current opacity-60"
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048">
+                            <path d="M1799 349l242 241-1017 1017L7 590l242-241 775 775 775-775z"></path>
+                        </svg>
+                    </div>
+                    <ul tabindex="-1" class="dropdown-content bg-base-300 rounded-box z-10 w-52 p-2 shadow-2xl">
+                        <li><input type="radio" name="theme-dropdown"
+                                class="defBtn w-full btn btn-sm btn-block btn-ghost justify-start"
+                                aria-label="Default" value="default" checked></li>
+                        <li><input type="radio" name="theme-dropdown"
+                                class="blueBtn w-full btn btn-sm btn-block btn-ghost justify-start" aria-label="Blue"
+                                value="blue"></li>
+                        <li><input type="radio" name="theme-dropdown"
+                                class="greenBtn w-full btn btn-sm btn-block btn-ghost justify-start"
+                                aria-label="Green" value="green"></li>
+                    </ul>
+                </li>
+            </ul>
+
         </div>
-
-        <ul class="icons  flex items-center gap-7 text-2xl text-(--tx)">
-            <li><a href="#" class="fav"><i class="bi bi-heart"></i></a></li>
-            <li><a href="#" class="cart"><i class="bi bi-cart2"></i></a></li>
-            <li><a href="#" class="user"><i class="bi bi-person"></i></a></li>
-            <li class="dropdown dropdown-end">
-                <div tabindex="0" role="button" class="btn btn-sm">
-                    Theme
-                    <svg width="12px" height="12px" class="inline-block h-2 w-2 fill-current opacity-60"
-                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048">
-                        <path d="M1799 349l242 241-1017 1017L7 590l242-241 775 775 775-775z"></path>
-                    </svg>
-                </div>
-                <ul tabindex="-1" class="dropdown-content bg-base-300 rounded-box z-10 w-52 p-2 shadow-2xl">
-                    <li><input type="radio" name="theme-dropdown"
-                            class="defBtn w-full btn btn-sm btn-block btn-ghost justify-start" aria-label="Default"
-                            value="default" checked></li>
-                    <li><input type="radio" name="theme-dropdown"
-                            class="blueBtn w-full btn btn-sm btn-block btn-ghost justify-start" aria-label="Blue"
-                            value="blue"></li>
-                    <li><input type="radio" name="theme-dropdown"
-                            class="greenBtn w-full btn btn-sm btn-block btn-ghost justify-start" aria-label="Green"
-                            value="green"></li>
-                </ul>
-            </li>
-        </ul>
 
     </header>
     <!-- End Header -->
 
-    <!-- Start Categories -->
-    <div class="Categories h-12 w-full bg-(--bar)">
-        <nav class="h-full">
-            <ul class="flex h-full items-center justify-center text-base text-(--bartx)">
+    <!-- Start Categories (توی موبایل نیست) -->
+    <div class="Categories hidden h-12 w-full overflow-x-auto bg-(--bar) md:block">
+        <nav class="h-full min-w-max">
+            <ul class="flex h-full items-center justify-center px-4 text-base text-(--bartx) xl:px-0">
 
             </ul>
         </nav>
@@ -120,57 +131,76 @@
 
     <!-- Start hero -->
     <section
-        class="hero relative flex h-158 w-full flex-col items-start justify-center overflow-hidden bg-(--hero) pl-60 text-left">
-        <p class="tag mb-2 text-[25px] text-(--tag)">Pro.Beyond.</p>
-        <h1 class="title text-[96px] leading-none font-extralight text-white">IPhone 14 <b class="font-bold">Pro</b>
+        class="hero relative flex w-full flex-col items-center overflow-hidden bg-(--hero) px-4 pt-24 text-center xl:h-158 xl:items-start xl:justify-center xl:pt-0 xl:pr-0 xl:pl-[calc(50%-480px)] xl:text-left">
+        <p class="tag mb-2 text-[22px] text-(--tag) xl:text-[25px]">Pro.Beyond.</p>
+        <h1 class="title text-[length:min(16.5vw,96px)] leading-[1.2] xl:leading-none font-extralight text-white">IPhone 14 <b
+                class="font-bold">Pro</b>
         </h1>
-        <p class="desc mt-4 text-lg text-(--dsub)">Created to change everything for the better. For everyone</p>
+        <p class="desc mt-6 text-lg leading-6 text-(--dsub) xl:mt-4 xl:leading-7">Created to change everything for the
+            better. For everyone</p>
         <button
-            class="btn mt-6 h-14 w-46 cursor-pointer rounded-lg border border-(--hbd) bg-(--hero) text-base text-white">Shop
+            class="btn mt-8 h-[58px] w-[194px] cursor-pointer rounded-lg border border-(--hbd) bg-(--hero) text-base text-white xl:mt-6 xl:h-14 xl:w-46">Shop
             Now</button>
         <img src="../asset/hero/Iphone Image.png" alt="iPhone 14 Pro"
-            class="phone absolute right-40 bottom-0 h-140 w-102 object-contain">
+            class="phone mt-13 h-[305px] w-[340px] max-w-full object-cover object-top md:w-[440px] md:h-[400px] xl:absolute xl:right-[calc(50%-560px)] xl:bottom-0 xl:mt-0 xl:h-140 xl:w-102 xl:object-contain">
     </section>
     <!-- End hero -->
 
     <!-- Start Promotion -->
-    <section class="promo grid w-full grid-cols-[25%_25%_50%] grid-rows-[328px_272px]">
+    <!-- موبایل: زیر هم | تبلت: دوتا دوتا | دسکتاپ: همون چیدمان قبلی -->
+    <section
+        class="promo grid w-full grid-cols-1 md:grid-cols-2 xl:grid-cols-[25%_25%_50%] xl:grid-rows-[328px_272px]">
 
         <article
-            class="ps relative col-span-2 flex flex-col items-start justify-center overflow-hidden bg-white pl-[334px]">
-            <h2 class="ttl text-[49px] leading-tight font-medium text-(--tx)">Playstation 5</h2>
-            <p class="txt mt-3 max-w-84 text-sm leading-6 text-(--sub)">Incredibly powerful CPUs, GPUs, and an SSD
+            class="ps relative order-3 flex flex-col items-center overflow-hidden bg-white px-4 pt-14 pb-12 text-center xl:order-none xl:col-span-2 xl:items-start xl:justify-center xl:p-0 xl:pl-[334px] xl:text-left">
+            <h2 class="ttl text-[32px] leading-tight font-medium text-(--tx) xl:text-[49px]">Playstation 5</h2>
+            <p class="txt mt-3 max-w-sm text-sm leading-6 text-(--sub) xl:max-w-84">Incredibly powerful CPUs, GPUs,
+                and an SSD
                 with integrated I/O will redefine your PlayStation experience.</p>
+            <img src="../asset/promp/mobile-PlayStation.png" alt="Playstation 5"
+                class="picM order-first mb-5 h-[195px] w-auto object-contain xl:hidden">
             <img src="../asset/promp/promo-PlayStation.png" alt="Playstation 5"
-                class="pic absolute top-0 left-0 h-82 w-72 object-cover object-right">
+                class="pic absolute top-0 left-0 hidden h-82 w-72 object-cover object-right xl:block">
         </article>
 
         <article
-            class="mac relative col-start-3 row-span-2 row-start-1 flex flex-col items-start justify-center overflow-hidden bg-(--soft1) pl-14">
-            <h2 class="ttl text-[64px] leading-tight font-light text-(--tx)">Macbook <b class="font-bold">Air</b></h2>
-            <p class="txt mt-3 max-w-90 text-sm leading-6 text-(--sub)">The new 15-inch MacBook Air makes room for
+            class="mac relative order-4 flex flex-col items-center overflow-hidden bg-(--soft1) px-4 pt-15 pb-11 text-center xl:order-none xl:col-start-3 xl:row-span-2 xl:row-start-1 xl:items-start xl:justify-center xl:p-0 xl:pl-14 xl:text-left">
+            <h2 class="ttl text-[32px] leading-tight font-medium text-(--tx) xl:text-[64px] xl:font-light">Macbook <b
+                    class="font-light xl:font-bold">Air</b></h2>
+            <p class="txt mt-4 max-w-sm text-sm leading-6 text-(--sub) xl:mt-3 xl:max-w-90">The new 15-inch MacBook Air
+                makes room for
                 more of what you love with a spacious Liquid Retina display.</p>
             <button
-                class="btn mt-6 h-14 w-46 cursor-pointer rounded-lg border border-(--act) bg-(--soft1) text-base text-(--act)">Shop
+                class="btn mt-6 h-[58px] w-full cursor-pointer rounded-lg border border-(--act) bg-(--soft1) text-base text-(--act) md:max-w-[362px] xl:h-14 xl:w-46">Shop
                 Now</button>
+            <img src="../asset/promp/mobile-macbook.png" alt="Macbook Air"
+                class="picM order-first mb-12 h-[173px] w-auto max-w-full object-contain xl:hidden">
             <img src="../asset/promp/promo-macbook.png" alt="Macbook Air"
-                class="pic absolute top-[50px] -right-[267px] h-[500px] w-[560px] object-contain object-left">
+                class="pic absolute top-[50px] -right-[267px] hidden h-[500px] w-[560px] object-contain object-left xl:block">
         </article>
 
-        <article class="air relative flex flex-col items-start justify-center overflow-hidden bg-(--soft1) pl-38">
-            <h2 class="ttl text-[29px] leading-tight font-light text-(--tx)">Apple<br>AirPods <b
-                    class="font-bold">Max</b></h2>
-            <p class="txt mt-3 w-36 text-sm leading-6 text-(--sub)">Computational audio. Listen, it's powerful</p>
+        <article
+            class="air relative order-1 flex flex-col items-center overflow-hidden bg-(--soft1) px-4 pt-10 pb-10 text-center xl:order-none xl:items-start xl:justify-center xl:p-0 xl:pl-38 xl:text-left">
+            <h2 class="ttl text-[32px] leading-tight font-light text-(--tx) xl:text-[29px]">Apple<br
+                    class="max-xl:hidden"> AirPods <b class="font-bold">Max</b></h2>
+            <p class="txt mt-3 max-w-sm text-sm leading-6 text-(--sub) xl:w-36">Computational audio. Listen, it's
+                powerful</p>
+            <img src="../asset/promp/mobile-airpod.png" alt="AirPods Max"
+                class="picM order-first mb-6 h-[213px] w-auto object-contain xl:hidden">
             <img src="../asset/promp/prmo-airpod.png" alt="AirPods Max"
-                class="pic absolute top-1 -left-12.5 h-65 w-42.5 object-contain">
+                class="pic absolute top-1 -left-12.5 hidden h-65 w-42.5 object-contain xl:block">
         </article>
 
-        <article class="vis relative flex flex-col items-start justify-center overflow-hidden bg-(--vis) pl-38">
-            <h2 class="ttl text-[29px] leading-tight font-light text-white">Apple<br>Vision <b
-                    class="font-semibold">Pro</b></h2>
-            <p class="txt mt-3 w-40 text-sm leading-6 text-(--dsub)">An immersive way to experience entertainment</p>
+        <article
+            class="vis relative order-2 flex flex-col items-center overflow-hidden bg-(--vis) px-4 pt-10 pb-10 text-center xl:order-none xl:items-start xl:justify-center xl:p-0 xl:pl-38 xl:text-left">
+            <h2 class="ttl text-[32px] leading-tight font-light text-white xl:text-[29px]">Apple<br
+                    class="max-xl:hidden"> Vision <b class="font-semibold">Pro</b></h2>
+            <p class="txt mt-3 max-w-sm text-sm leading-6 text-(--dsub) xl:w-40">An immersive way to experience
+                entertainment</p>
+            <img src="../asset/promp/mobile-version.png" alt="Apple Vision Pro"
+                class="picM order-first mb-6 h-[213px] w-[340px] max-w-full object-contain xl:hidden">
             <img src="../asset/promp/promo-version.png" alt="Apple Vision Pro"
-                class="pic absolute top-[70px] -left-12.5 h-30 w-40 object-contain">
+                class="pic absolute top-[70px] -left-12.5 hidden h-30 w-40 object-contain xl:block">
         </article>
 
     </section>
@@ -181,15 +211,22 @@
 
     <!-- Start Browse -->
     <section
-        class="browse flex flex-wrap items-center justify-between gap-y-8 bg-(--soft2) px-[max(160px,calc(50%-560px))] py-20">
-        <h2 class="ttl text-2xl font-medium text-(--tx)">Browse By Category</h2>
+        class="browse flex flex-wrap items-center justify-between gap-y-12 bg-(--soft2) px-4 py-17 md:gap-y-8 md:px-8 md:py-20 xl:px-[max(160px,calc(50%-560px))]">
+        <h2 class="ttl text-[22px] font-medium text-(--tx) md:text-2xl">Browse By Category</h2>
         <nav class="arrows flex gap-6 text-xl text-(--tx)">
             <button class="prev cursor-pointer"><i class="bi bi-chevron-left"></i></button>
             <button class="next cursor-pointer"><i class="bi bi-chevron-right"></i></button>
         </nav>
 
-        <swiper-container class="slider w-full" slides-per-view="6" space-between="32" navigation="true"
-            navigation-prev-el=".prev" navigation-next-el=".next">
+        <!-- موبایل: دو ستون و سه ردیف (grid) -->
+        <swiper-container class="slider w-full md:hidden" slides-per-view="2" space-between="16" grid-rows="3"
+            grid-fill="row" navigation="true" navigation-prev-el=".prev" navigation-next-el=".next">
+
+        </swiper-container>
+
+        <!-- تبلت و دسکتاپ: یک ردیف، عرض هر کادر با md:w-40 -->
+        <swiper-container class="slider hidden w-full md:block" slides-per-view="auto" space-between="32"
+            navigation="true" navigation-prev-el=".prev" navigation-next-el=".next">
 
         </swiper-container>
     </section>
@@ -197,8 +234,8 @@
 
 
     <!-- Start prod(cards) -->
-    <section class="prod bg-(--page) px-[max(160px,calc(50%-560px))] py-14">
-        <nav class="pick mb-9 flex gap-8 text-base">
+    <section class="prod bg-(--page) px-4 pt-16 pb-18 md:px-8 lg:py-14 xl:px-[max(160px,calc(50%-560px))]">
+        <nav class="pick mb-8 flex gap-8 overflow-x-auto text-base whitespace-nowrap md:mb-9">
             <button
                 class="newBtn on cursor-pointer border-b border-transparent pb-2 text-(--sub) [&.on]:border-(--act) [&.on]:text-(--tx)">New
                 Arrival</button>
@@ -209,11 +246,11 @@
                 Products</button>
         </nav>
 
-        <div class="newList list grid grid-cols-4 gap-4 [&.hide]:hidden">
+        <div class="newList list grid grid-cols-2 gap-4 lg:grid-cols-4 [&.hide]:hidden">
 
         </div>
 
-        <div class="bestList list hide grid grid-cols-4 gap-4 [&.hide]:hidden">
+        <div class="bestList list hide grid grid-cols-2 gap-4 lg:grid-cols-4 [&.hide]:hidden">
 
         </div>
     </section>
@@ -221,18 +258,29 @@
     <!-- End Prod(cards) -->
 
     <!-- Start Feature -->
-    <section class="feat grid h-160 w-full grid-cols-4">
+    <section class="feat">
 
+        <!-- موبایل: اسلایدر با نقطه‌های پایین -->
+        <swiper-container
+            class="featSwiper md:hidden [--swiper-pagination-bottom:56px] [--swiper-pagination-bullet-inactive-color:var(--t3)] [--swiper-pagination-bullet-inactive-opacity:1] [--swiper-pagination-color:var(--act)]"
+            slides-per-view="1" pagination="true" pagination-clickable="true">
+
+        </swiper-container>
+
+        <!-- تبلت: دوتا دوتا | دسکتاپ: چهارتا کنار هم -->
+        <div class="featGrid hidden grid-cols-2 md:grid xl:h-160 xl:grid-cols-4">
+
+        </div>
 
     </section>
     <!-- End Feature -->
 
 
     <!-- Start Discount -->
-    <section class="sale bg-(--page) px-[max(160px,calc(50%-560px))] py-20">
+    <section class="sale bg-(--page) px-4 pt-16 pb-15 md:px-8 lg:py-20 xl:px-[max(160px,calc(50%-560px))]">
         <h2 class="head mb-8 text-2xl font-medium text-(--tx)">Discounts up to -50%</h2>
 
-        <div class="deals grid grid-cols-4 gap-4">
+        <div class="deals grid grid-cols-2 gap-4 lg:grid-cols-4">
 
 
         </div>
@@ -241,43 +289,48 @@
 
     <!-- Start Big Sum -->
     <section
-        class="sum relative flex h-112 w-full flex-col items-center overflow-hidden bg-linear-to-l from-(--g1) via-(--g2) to-(--g3) pt-[159px]">
-        <h2 class="ttl text-[72px] leading-none font-light text-white">Big Summer <b class="font-bold">Sale</b></h2>
-        <p class="txt mt-3 text-base text-(--sumsub)">Commodo fames vitae vitae leo mauris in. Eu consequat.</p>
+        class="sum relative flex h-116 w-full flex-col items-center overflow-hidden bg-linear-to-l from-(--g1) via-(--g2) to-(--g3) px-4 pt-30 text-center xl:h-112 xl:pt-[159px]">
+        <h2 class="ttl text-[length:min(14vw,72px)] leading-none font-light text-white">Big Summer <b
+                class="font-bold">Sale</b></h2>
+        <p class="txt mt-2 max-w-[330px] text-base leading-[34px] text-(--sumsub) xl:mt-3 xl:max-w-none xl:leading-6">
+            Commodo fames vitae vitae leo mauris in. Eu consequat.</p>
         <button
-            class="btn mt-6 h-14 w-46 cursor-pointer rounded-lg border border-white bg-(--sumbtn) text-base text-white shadow-none">Shop
+            class="btn mt-10 h-[58px] w-[194px] cursor-pointer rounded-lg border border-white bg-(--sumbtn) text-base text-white shadow-none xl:mt-6 xl:h-14 xl:w-46">Shop
             Now</button>
 
         <img src="../asset/big sum/case.png" alt="Macbook"
-            class="pic absolute top-0 left-[273px] h-[110px] w-[200px] object-contain object-top">
+            class="pic absolute top-[-22px] left-[82px] w-[160px] object-contain object-top xl:top-0 xl:left-[273px] xl:h-[110px] xl:w-[200px]">
         <img src="../asset/big sum/ipad1.png" alt="Galaxy Tab"
-            class="pic absolute top-0 left-[39px] h-[190px] w-[238px] object-contain">
+            class="pic absolute top-[-24px] left-[-111px] w-[160px] object-contain xl:top-0 xl:left-[39px] xl:h-[190px] xl:w-[238px]">
         <img src="../asset/big sum/ipad2.png" alt="iPad"
-            class="pic absolute top-[179px] left-0 h-[239px] w-[360px] object-contain object-left">
+            class="pic absolute top-[345px] left-[-120px] w-[205px] object-contain xl:top-[179px] xl:left-0 xl:h-[239px] xl:w-[360px] xl:object-left">
         <img src="../asset/big sum/iphone.png" alt="iPhone 14 Pro"
-            class="pic absolute top-0 -right-[50px] h-[270px] w-[230px] object-contain">
+            class="pic absolute top-[-40px] -right-[75px] w-[170px] object-contain xl:top-0 xl:-right-[50px] xl:h-[270px] xl:w-[230px]">
         <img src="../asset/big sum/whatch (1).png" alt="Apple Watch"
-            class="pic absolute top-[240px] right-0 h-[230px] w-[350px] object-contain object-right-bottom">
+            class="pic absolute top-[320px] right-0 h-[170px] w-[250px] object-contain object-right-bottom xl:top-[240px] xl:h-[230px] xl:w-[350px]">
     </section>
     <!-- End Big Sum -->
 
 
     <!-- Start Footer -->
 
-    <footer class="foot bg-(--foot) px-[max(160px,calc(50%-560px))] py-[102px] text-white">
+    <footer
+        class="foot bg-(--foot) px-4 py-[51px] text-white md:px-8 xl:px-[max(160px,calc(50%-560px))] xl:py-[102px]">
 
-        <div class="cols grid grid-cols-[497px_329px_1fr]">
-            <section class="about">
+        <div
+            class="cols grid grid-cols-1 justify-items-center gap-8 text-center md:grid-cols-3 md:justify-items-start md:text-left xl:grid-cols-[497px_329px_1fr] xl:gap-0">
+            <section class="about flex flex-col items-center md:items-start">
                 <a href="#" class="logo block h-8 w-24">
                     <img src="../asset/featur/Logooooo.png" alt="">
                 </a>
-                <p class="txt mt-2.5 max-w-96 text-sm leading-6">We are a residential interior design firm located in
+                <p class="txt mt-5 max-w-96 text-sm leading-6 md:mt-2.5">We are a residential interior design firm
+                    located in
                     Portland. Our boutique-studio offers more than</p>
             </section>
 
             <nav class="srv">
                 <h3 class="ttl text-base leading-6 font-semibold">Services</h3>
-                <ul class="mt-1 text-sm leading-8">
+                <ul class="mt-1 text-sm leading-[34px] xl:leading-8">
                     <li><a href="#">Bonus program</a></li>
                     <li><a href="#">Gift cards</a></li>
                     <li><a href="#">Credit and payment</a></li>
@@ -289,7 +342,7 @@
 
             <nav class="help">
                 <h3 class="ttl text-base leading-6 font-semibold">Assistance to the buyer</h3>
-                <ul class="mt-1 text-sm leading-8">
+                <ul class="mt-1 text-sm leading-[34px] xl:leading-8">
                     <li><a href="#">Find an order</a></li>
                     <li><a href="#">Terms of delivery</a></li>
                     <li><a href="#">Exchange and return of goods</a></li>
@@ -300,7 +353,7 @@
             </nav>
         </div>
 
-        <nav class="social mt-6 flex gap-[34px] text-lg">
+        <nav class="social mt-8 flex justify-center gap-7 text-2xl md:justify-start xl:mt-6 xl:gap-[34px] xl:text-lg">
             <a href="#" class="tw"><i class="bi bi-twitter"></i></a>
             <a href="#" class="fb"><i class="bi bi-facebook"></i></a>
             <a href="#" class="tt"><i class="bi bi-tiktok"></i></a>
