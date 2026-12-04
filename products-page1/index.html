@@ -11,6 +11,168 @@
     <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
 </head>
 <body>
-    
+    <!-- رنگ هر تم اینجا تعریف شده:
+گروه اول = تم دیفالت
+ گروه دوم (blue) تم ابی
+ گروه سوم (green) = تم سبز
+    -->
+
+<body class="
+    [--search:#F5F5F5] [--nav:#A4A4A4] [--act:#000000]
+    [--tx:#000000] [--sub:#909090] [--bar:#2E2E2E]
+    [--bartx:#BFBFBF] [--barhv:#FFFFFF] [--sep:#6B6B6B]
+    [--hero:#211C24] [--tag:#6F6F6F] [--dsub:#909090]
+    [--hbd:#909090] [--soft1:#EDEDED] [--vis:#353535]
+    [--soft2:#FAFAFA] [--item:#EDEDED] [--page:#FFFFFF]
+    [--card:#F6F6F6] [--buy:#000000] [--t2:#F9F9F9]
+    [--t3:#EAEAEA] [--t4:#2C2C2C] [--g1:#171717]
+    [--g2:#2C2C2C] [--g3:#2E2E2E] [--sumsub:#787878]
+    [--sumbtn:#2C2C2C] [--foot:#000000]
+
+    [&.blue]:[--search:#EFF6FF] [&.blue]:[--nav:#64748B] [&.blue]:[--act:#2563EB]
+    [&.blue]:[--tx:#14213D] [&.blue]:[--sub:#64748B] [&.blue]:[--bar:#2563EB]
+    [&.blue]:[--bartx:#FFFFFF] [&.blue]:[--barhv:#14213D] [&.blue]:[--sep:#38BDF8]
+    [&.blue]:[--hero:#14213D] [&.blue]:[--tag:#38BDF8] [&.blue]:[--dsub:#EFF6FF]
+    [&.blue]:[--hbd:#38BDF8] [&.blue]:[--soft1:#EFF6FF] [&.blue]:[--vis:#2563EB]
+    [&.blue]:[--soft2:#FFFFFF] [&.blue]:[--item:#EFF6FF] [&.blue]:[--page:#EFF6FF]
+    [&.blue]:[--card:#FFFFFF] [&.blue]:[--buy:#2563EB] [&.blue]:[--t2:#EFF6FF]
+    [&.blue]:[--t3:#DBEAFE] [&.blue]:[--t4:#2563EB] [&.blue]:[--g1:#14213D]
+    [&.blue]:[--g2:#2563EB] [&.blue]:[--g3:#38BDF8] [&.blue]:[--sumsub:#EFF6FF]
+    [&.blue]:[--sumbtn:transparent] [&.blue]:[--foot:#14213D]
+
+    [&.green]:[--search:#ECFDF5] [&.green]:[--nav:#64748B] [&.green]:[--act:#10B981]
+    [&.green]:[--tx:#164E45] [&.green]:[--sub:#64748B] [&.green]:[--bar:#10B981]
+    [&.green]:[--bartx:#164E45] [&.green]:[--barhv:#FFFFFF] [&.green]:[--sep:#164E45]
+    [&.green]:[--hero:#164E45] [&.green]:[--tag:#10B981] [&.green]:[--dsub:#ECFDF5]
+    [&.green]:[--hbd:#10B981] [&.green]:[--soft1:#ECFDF5] [&.green]:[--vis:#164E45]
+    [&.green]:[--soft2:#FFFFFF] [&.green]:[--item:#ECFDF5] [&.green]:[--page:#ECFDF5]
+    [&.green]:[--card:#FFFFFF] [&.green]:[--buy:#10B981] [&.green]:[--t2:#ECFDF5]
+    [&.green]:[--t3:#D1FAE5] [&.green]:[--t4:#164E45] [&.green]:[--g1:#164E45]
+    [&.green]:[--g2:#164E45] [&.green]:[--g3:#10B981] [&.green]:[--sumsub:#ECFDF5]
+    [&.green]:[--sumbtn:transparent] [&.green]:[--foot:#164E45]
+">
+    <!-- Start Header -->
+    <header
+        class="top relative mx-auto flex h-23 w-full max-w-360 items-center justify-between gap-3 bg-white px-4 md:px-8 lg:h-22 xl:px-40">
+
+        <a href="#" class="logo block h-8 w-24 shrink-0">
+            <img src="../asset/logo/Logo (1).png" alt="">
+        </a>
+
+        <!-- دکمه همبرگری: بدون جاوا با peer-checked کار می‌کنه (فقط زیر lg دیده می‌شه) -->
+        <input id="menuToggle" type="checkbox" class="peer hidden">
+        <label for="menuToggle" class="burger cursor-pointer text-4xl text-(--tx) lg:hidden"><i
+                class="bi bi-list"></i></label>
+
+        <div
+            class="panel absolute inset-x-0 top-full z-20 hidden flex-col gap-6 bg-white p-4 shadow-lg peer-checked:flex md:px-8 lg:static lg:flex lg:flex-1 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:p-0 lg:shadow-none">
+
+            <label
+                class="search flex h-14 w-full items-center gap-3 rounded-lg bg-(--search) px-4 lg:max-w-108.25">
+                <i class="bi bi-search text-base text-(--nav)"></i>
+                <input type="search" placeholder="Search"
+                    class="w-full  border-0 bg-transparent text-sm text-(--tx) outline-none placeholder:text-(--nav)">
+            </label>
+
+            <div class="links lg:shrink-0">
+                <nav>
+                    <ul class="flex flex-col gap-4 text-base text-(--nav) lg:flex-row lg:gap-10">
+                        <li><a href="../home/index.html" class="text-(--act)">Home</a></li>
+                        <li><a href="#" class="hover:text-(--act)">About</a></li>
+                        <li><a href="#" class="hover:text-(--act)">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-(--act)">Blog</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <ul class="icons  flex items-center gap-7 text-2xl text-(--tx) lg:shrink-0">
+                <li><a href="#" class="fav"><i class="bi bi-heart"></i></a></li>
+                <li><a href="#" class="cart"><i class="bi bi-cart2"></i></a></li>
+                <li><a href="#" class="user"><i class="bi bi-person"></i></a></li>
+                <li class="dropdown dropdown-end">
+                    <div tabindex="0" role="button" class="btn btn-sm">
+                        Theme
+                        <svg width="12px" height="12px" class="inline-block h-2 w-2 fill-current opacity-60"
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048">
+                            <path d="M1799 349l242 241-1017 1017L7 590l242-241 775 775 775-775z"></path>
+                        </svg>
+                    </div>
+                    <ul tabindex="-1" class="dropdown-content bg-base-300 rounded-box z-10 w-52 p-2 shadow-2xl">
+                        <li><input type="radio" name="theme-dropdown"
+                                class="defBtn w-full btn btn-sm btn-block btn-ghost justify-start"
+                                aria-label="Default" value="default" checked></li>
+                        <li><input type="radio" name="theme-dropdown"
+                                class="blueBtn w-full btn btn-sm btn-block btn-ghost justify-start" aria-label="Blue"
+                                value="blue"></li>
+                        <li><input type="radio" name="theme-dropdown"
+                                class="greenBtn w-full btn btn-sm btn-block btn-ghost justify-start"
+                                aria-label="Green" value="green"></li>
+                    </ul>
+                </li>
+            </ul>
+
+        </div>
+
+    </header>
+    <!-- End Header -->
+
+    <!-- Start Categories (توی موبایل نیست) -->
+    <div class="Categories hidden h-12 w-full overflow-x-auto bg-(--bar) md:block">
+        <nav class="h-full min-w-max">
+            <ul class="flex h-full items-center justify-center px-4 text-base text-(--bartx) xl:px-0">
+                <li class="flex h-6 shrink-0 items-center px-5 first:pl-0 last:pr-0 not-first:border-l not-first:border-(--sep) xl:px-12">
+                    <a href="#" class="flex items-center gap-2 hover:text-(--barhv)">
+                        <i class="bi bi-phone text-xl"></i>
+                        Phones
+                    </a>
+                </li>
+
+                <li class="flex h-6 shrink-0 items-center px-5 first:pl-0 last:pr-0 not-first:border-l not-first:border-(--sep) xl:px-12">
+                    <a href="#" class="flex items-center gap-2 hover:text-(--barhv)">
+                        <i class="bi bi-display text-xl"></i>
+                        Computers
+                    </a>
+                </li>
+
+                <li class="flex h-6 shrink-0 items-center px-5 first:pl-0 last:pr-0 not-first:border-l not-first:border-(--sep) xl:px-12">
+                    <a href="#" class="flex items-center gap-2 hover:text-(--barhv)">
+                        <i class="bi bi-smartwatch text-xl"></i>
+                        Smart Watches
+                    </a>
+                </li>
+
+                <li class="flex h-6 shrink-0 items-center px-5 first:pl-0 last:pr-0 not-first:border-l not-first:border-(--sep) xl:px-12">
+                    <a href="#" class="flex items-center gap-2 hover:text-(--barhv)">
+                        <i class="bi bi-camera text-xl"></i>
+                        Cameras
+                    </a>
+                </li>
+
+                <li class="flex h-6 shrink-0 items-center px-5 first:pl-0 last:pr-0 not-first:border-l not-first:border-(--sep) xl:px-12">
+                    <a href="#" class="flex items-center gap-2 hover:text-(--barhv)">
+                        <i class="bi bi-headphones text-xl"></i>
+                        Headphones
+                    </a>
+                </li>
+
+                <li class="flex h-6 shrink-0 items-center px-5 first:pl-0 last:pr-0 not-first:border-l not-first:border-(--sep) xl:px-12">
+                    <a href="#" class="flex items-center gap-2 hover:text-(--barhv)">
+                        <i class="bi bi-controller text-xl"></i>
+                        Gaming
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- End Categories -->
+
+
+        <!-- Start products -->
+    <main class="shop"></main>
+    <!-- End products -->
+
+
+    <script src="./main.js"></script>
 </body>
 </html>
