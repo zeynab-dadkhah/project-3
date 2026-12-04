@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-element-bundle.min.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css">
     <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
 </head>
+
 <body>
     <!-- رنگ هر تم اینجا تعریف شده:
 گروه اول = تم دیفالت
@@ -17,7 +19,7 @@
  گروه سوم (green) = تم سبز
     -->
 
-<body class="
+    <body class="
     [--search:#F5F5F5] [--nav:#A4A4A4] [--act:#000000]
     [--tx:#000000] [--sub:#909090] [--bar:#2E2E2E]
     [--bartx:#BFBFBF] [--barhv:#FFFFFF] [--sep:#6B6B6B]
@@ -51,975 +53,1206 @@
     [&.green]:[--g2:#164E45] [&.green]:[--g3:#10B981] [&.green]:[--sumsub:#ECFDF5]
     [&.green]:[--sumbtn:transparent] [&.green]:[--foot:#164E45]
 ">
-    <!-- Start Header -->
-    <header
-        class="top relative mx-auto flex h-23 w-full max-w-360 items-center justify-between gap-3 bg-white px-4 md:px-8 lg:h-22 xl:px-40">
+        <!-- Start Header -->
+        <header
+            class="top relative mx-auto flex h-23 w-full max-w-360 items-center justify-between gap-3 bg-white px-4 md:px-8 lg:h-22 xl:px-40">
 
-        <a href="#" class="logo block h-8 w-24 shrink-0">
-            <img src="../asset/logo/Logo (1).png" alt="">
-        </a>
+            <a href="#" class="logo block h-8 w-24 shrink-0">
+                <img src="../asset/logo/Logo (1).png" alt="">
+            </a>
 
-        <!-- دکمه همبرگری: بدون جاوا با peer-checked کار می‌کنه (فقط زیر lg دیده می‌شه) -->
-        <input id="menuToggle" type="checkbox" class="peer hidden">
-        <label for="menuToggle" class="burger cursor-pointer text-4xl text-(--tx) lg:hidden"><i
-                class="bi bi-list"></i></label>
+            <!-- دکمه همبرگری: بدون جاوا با peer-checked کار می‌کنه (فقط زیر lg دیده می‌شه) -->
+            <input id="menuToggle" type="checkbox" class="peer hidden">
+            <label for="menuToggle" class="burger cursor-pointer text-4xl text-(--tx) lg:hidden"><i
+                    class="bi bi-list"></i></label>
 
-        <div
-            class="panel absolute inset-x-0 top-full z-20 hidden flex-col gap-6 bg-white p-4 shadow-lg peer-checked:flex md:px-8 lg:static lg:flex lg:flex-1 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:p-0 lg:shadow-none">
+            <div
+                class="panel absolute inset-x-0 top-full z-20 hidden flex-col gap-6 bg-white p-4 shadow-lg peer-checked:flex md:px-8 lg:static lg:flex lg:flex-1 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:p-0 lg:shadow-none">
 
-            <label
-                class="search flex h-14 w-full items-center gap-3 rounded-lg bg-(--search) px-4 lg:max-w-108.25">
-                <i class="bi bi-search text-base text-(--nav)"></i>
-                <input type="search" placeholder="Search"
-                    class="w-full  border-0 bg-transparent text-sm text-(--tx) outline-none placeholder:text-(--nav)">
-            </label>
-
-            <div class="links lg:shrink-0">
-                <nav>
-                    <ul class="flex flex-col gap-4 text-base text-(--nav) lg:flex-row lg:gap-10">
-                        <li><a href="../home/index.html" class="text-(--act)">Home</a></li>
-                        <li><a href="#" class="hover:text-(--act)">About</a></li>
-                        <li><a href="#" class="hover:text-(--act)">Contact Us</a></li>
-                        <li><a href="#" class="hover:text-(--act)">Blog</a></li>
-                    </ul>
-                </nav>
-            </div>
-
-            <ul class="icons  flex items-center gap-7 text-2xl text-(--tx) lg:shrink-0">
-                <li><a href="#" class="fav"><i class="bi bi-heart"></i></a></li>
-                <li><a href="#" class="cart"><i class="bi bi-cart2"></i></a></li>
-                <li><a href="#" class="user"><i class="bi bi-person"></i></a></li>
-                <li class="dropdown dropdown-end">
-                    <div tabindex="0" role="button" class="btn btn-sm">
-                        Theme
-                        <svg width="12px" height="12px" class="inline-block h-2 w-2 fill-current opacity-60"
-                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048">
-                            <path d="M1799 349l242 241-1017 1017L7 590l242-241 775 775 775-775z"></path>
-                        </svg>
-                    </div>
-                    <ul tabindex="-1" class="dropdown-content bg-base-300 rounded-box z-10 w-52 p-2 shadow-2xl">
-                        <li><input type="radio" name="theme-dropdown"
-                                class="defBtn w-full btn btn-sm btn-block btn-ghost justify-start"
-                                aria-label="Default" value="default" checked></li>
-                        <li><input type="radio" name="theme-dropdown"
-                                class="blueBtn w-full btn btn-sm btn-block btn-ghost justify-start" aria-label="Blue"
-                                value="blue"></li>
-                        <li><input type="radio" name="theme-dropdown"
-                                class="greenBtn w-full btn btn-sm btn-block btn-ghost justify-start"
-                                aria-label="Green" value="green"></li>
-                    </ul>
-                </li>
-            </ul>
-
-        </div>
-
-    </header>
-    <!-- End Header -->
-
-    <!-- Start Categories (توی موبایل نیست) -->
-    <div class="Categories hidden h-12 w-full overflow-x-auto bg-(--bar) md:block">
-        <nav class="h-full min-w-max">
-            <ul class="flex h-full items-center justify-center px-4 text-base text-(--bartx) xl:px-0">
-                <li class="flex h-6 shrink-0 items-center px-5 first:pl-0 last:pr-0 not-first:border-l not-first:border-(--sep) xl:px-12">
-                    <a href="#" class="flex items-center gap-2 hover:text-(--barhv)">
-                        <i class="bi bi-phone text-xl"></i>
-                        Phones
-                    </a>
-                </li>
-
-                <li class="flex h-6 shrink-0 items-center px-5 first:pl-0 last:pr-0 not-first:border-l not-first:border-(--sep) xl:px-12">
-                    <a href="#" class="flex items-center gap-2 hover:text-(--barhv)">
-                        <i class="bi bi-display text-xl"></i>
-                        Computers
-                    </a>
-                </li>
-
-                <li class="flex h-6 shrink-0 items-center px-5 first:pl-0 last:pr-0 not-first:border-l not-first:border-(--sep) xl:px-12">
-                    <a href="#" class="flex items-center gap-2 hover:text-(--barhv)">
-                        <i class="bi bi-smartwatch text-xl"></i>
-                        Smart Watches
-                    </a>
-                </li>
-
-                <li class="flex h-6 shrink-0 items-center px-5 first:pl-0 last:pr-0 not-first:border-l not-first:border-(--sep) xl:px-12">
-                    <a href="#" class="flex items-center gap-2 hover:text-(--barhv)">
-                        <i class="bi bi-camera text-xl"></i>
-                        Cameras
-                    </a>
-                </li>
-
-                <li class="flex h-6 shrink-0 items-center px-5 first:pl-0 last:pr-0 not-first:border-l not-first:border-(--sep) xl:px-12">
-                    <a href="#" class="flex items-center gap-2 hover:text-(--barhv)">
-                        <i class="bi bi-headphones text-xl"></i>
-                        Headphones
-                    </a>
-                </li>
-
-                <li class="flex h-6 shrink-0 items-center px-5 first:pl-0 last:pr-0 not-first:border-l not-first:border-(--sep) xl:px-12">
-                    <a href="#" class="flex items-center gap-2 hover:text-(--barhv)">
-                        <i class="bi bi-controller text-xl"></i>
-                        Gaming
-                    </a>
-                </li>
-            </ul>
-        </nav>
-    </div>
-
-    <!-- End Categories -->
-
-
-         <!-- Start products -->
-    <main class="shop mx-auto w-full max-w-360 px-4 pb-16 md:px-8 xl:px-40">
-
-        <!-- مسیر صفحه -->
-        <nav class="crumb flex items-center gap-3 py-6 text-sm text-(--sub)">
-            <a href="../home/index.html" class="hover:text-(--tx)">Home</a>
-            <i class="bi bi-chevron-right text-xs"></i>
-            <a href="#" class="hover:text-(--tx)">Catalog</a>
-            <i class="bi bi-chevron-right text-xs"></i>
-            <span class="text-(--tx)">Smartphones</span>
-        </nav>
-
-        <div class="grid grid-cols-1 gap-x-8 lg:grid-cols-[256px_1fr]">
-
-            <!-- دکمه Filters موبایل: بدون جاوا با peer-checked -->
-            <input id="filterToggle" type="checkbox" class="peer hidden">
-
-            <!-- Start Filters -->
-            <aside class="filters hidden peer-checked:block max-lg:fixed max-lg:inset-0 max-lg:z-30 max-lg:overflow-y-auto max-lg:bg-(--page) max-lg:p-4 lg:block">
-                <label for="filterToggle" class="close mb-4 flex cursor-pointer items-center justify-between text-lg font-medium text-(--tx) lg:hidden">
-                    Filters <i class="bi bi-x-lg"></i>
+                <label class="search flex h-14 w-full items-center gap-3 rounded-lg bg-(--search) px-4 lg:max-w-108.25">
+                    <i class="bi bi-search text-base text-(--nav)"></i>
+                    <input type="search" placeholder="Search"
+                        class="w-full  border-0 bg-transparent text-sm text-(--tx) outline-none placeholder:text-(--nav)">
                 </label>
 
-                <details class="drop collapse collapse-arrow rounded-none" open>
-                    <summary class="collapse-title flex h-12 items-center border-b border-(--sep)/30 p-0 text-base font-medium text-(--tx) after:end-1! after:top-5!">Price</summary>
-                    <div class="collapse-content p-0">
-                        <div class="mt-6 flex justify-between text-xs text-(--sub)"><span>From</span><span>To</span></div>
-                        <div class="mt-2 flex items-center gap-4">
-                            <input type="text" value="1 299" class="from h-10 w-full min-w-0 rounded-md border border-(--sep)/30 bg-transparent px-2 text-sm text-(--tx) outline-none">
-                            <span class="h-px w-4 shrink-0 bg-(--sep)/40"></span>
-                            <input type="text" value="1 299" class="to h-10 w-full min-w-0 rounded-md border border-(--sep)/30 bg-transparent px-2 text-right text-sm text-(--tx) outline-none">
-                        </div>
-                        <div class="rng relative mt-5 h-4">
-                            <span class="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 rounded-full bg-(--sep)/25"></span>
-                            <span class="absolute top-1/2 left-0 h-0.5 w-[40%] -translate-y-1/2 rounded-full bg-(--act)"></span>
-                            <input type="range" min="0" max="100" value="40"
-                                class="range range-xs pointer-events-none absolute inset-0 w-full [--range-p:6px] [--range-thumb-size:16px] [--range-bg:transparent] [--range-fill:0] [--range-thumb:var(--act)] [&::-moz-range-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:pointer-events-auto">
-                            <input type="range" min="0" max="100" value="0"
-                                class="range range-xs pointer-events-none absolute inset-0 w-full [--range-p:6px] [--range-thumb-size:16px] [--range-bg:transparent] [--range-fill:0] [--range-thumb:var(--act)] [&::-moz-range-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:pointer-events-auto">
-                        </div>
-                    </div>
-                </details>
-
-                <details class="drop collapse collapse-arrow rounded-none mt-6" open>
-                    <summary class="collapse-title flex h-12 items-center border-b border-(--sep)/30 p-0 text-base font-medium text-(--tx) after:end-1! after:top-5!">Brand</summary>
-                    <div class="collapse-content p-0">
-                        <div class="scroll mt-6 max-h-84 overflow-y-auto [scrollbar-width:thin]">
-                        <label class="find flex h-10 w-[230px] items-center gap-2 rounded-md bg-(--search) px-3">
-                            <i class="bi bi-search text-sm text-(--nav)"></i>
-                            <input type="search" placeholder="Search" class="w-full border-0 bg-transparent text-xs text-(--tx) outline-none placeholder:text-(--nav)">
-                        </label>
-                            <ul class="mt-3">
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class="appleBox checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]" checked>
-                                    Apple <small class="text-xs text-(--sub)">110</small>
-                                </label>
-                            </li>
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class="samsungBox checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    Samsung <small class="text-xs text-(--sub)">125</small>
-                                </label>
-                            </li>
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class="xiaomiBox checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    Xiaomi <small class="text-xs text-(--sub)">68</small>
-                                </label>
-                            </li>
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    Poco <small class="text-xs text-(--sub)">44</small>
-                                </label>
-                            </li>
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    OPPO <small class="text-xs text-(--sub)">36</small>
-                                </label>
-                            </li>
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    Honor <small class="text-xs text-(--sub)">10</small>
-                                </label>
-                            </li>
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    Motorola <small class="text-xs text-(--sub)">34</small>
-                                </label>
-                            </li>
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    Nokia <small class="text-xs text-(--sub)">22</small>
-                                </label>
-                            </li>
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    Realme <small class="text-xs text-(--sub)">35</small>
-                                </label>
-                            </li>
-                            </ul>
-                        </div>
-                    </div>
-                </details>
-
-                <details class="drop collapse collapse-arrow rounded-none mt-6" open>
-                    <summary class="collapse-title flex h-12 items-center border-b border-(--sep)/30 p-0 text-base font-medium text-(--tx) after:end-1! after:top-5!">Built-in memory</summary>
-                    <div class="collapse-content p-0">
-                        <div class="scroll mt-6 max-h-60 overflow-y-auto [scrollbar-width:thin]">
-                        <label class="find flex h-10 w-[230px] items-center gap-2 rounded-md bg-(--search) px-3">
-                            <i class="bi bi-search text-sm text-(--nav)"></i>
-                            <input type="search" placeholder="Search" class="w-full border-0 bg-transparent text-xs text-(--tx) outline-none placeholder:text-(--nav)">
-                        </label>
-                            <ul class="mt-3">
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    16GB <small class="text-xs text-(--sub)">65</small>
-                                </label>
-                            </li>
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    32GB <small class="text-xs text-(--sub)">123</small>
-                                </label>
-                            </li>
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    64GB <small class="text-xs text-(--sub)">48</small>
-                                </label>
-                            </li>
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    128GB <small class="text-xs text-(--sub)">50</small>
-                                </label>
-                            </li>
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    256GB <small class="text-xs text-(--sub)">24</small>
-                                </label>
-                            </li>
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    512GB <small class="text-xs text-(--sub)">8</small>
-                                </label>
-                            </li>
-                            </ul>
-                        </div>
-                    </div>
-                </details>
-
-                <details class="drop collapse collapse-arrow rounded-none mt-6">
-                    <summary class="collapse-title flex h-12 items-center border-b border-(--sep)/30 p-0 text-base font-medium text-(--tx) after:end-1! after:top-5!">Protection class</summary>
-                    <div class="collapse-content p-0">
-                        <ul class="mt-4">
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    IP67 <small class="text-xs text-(--sub)">48</small>
-                                </label>
-                            </li>
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    IP68 <small class="text-xs text-(--sub)">90</small>
-                                </label>
-                            </li>
+                <div class="links lg:shrink-0">
+                    <nav>
+                        <ul class="flex flex-col gap-4 text-base text-(--nav) lg:flex-row lg:gap-10">
+                            <li><a href="../home/index.html" class="text-(--act)">Home</a></li>
+                            <li><a href="#" class="hover:text-(--act)">About</a></li>
+                            <li><a href="#" class="hover:text-(--act)">Contact Us</a></li>
+                            <li><a href="#" class="hover:text-(--act)">Blog</a></li>
                         </ul>
-                    </div>
-                </details>
+                    </nav>
+                </div>
 
-                <details class="drop collapse collapse-arrow rounded-none mt-6">
-                    <summary class="collapse-title flex h-12 items-center border-b border-(--sep)/30 p-0 text-base font-medium text-(--tx) after:end-1! after:top-5!">Screen diagonal</summary>
-                    <div class="collapse-content p-0">
-                        <ul class="mt-4">
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    6.1" <small class="text-xs text-(--sub)">70</small>
-                                </label>
-                            </li>
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    6.7" <small class="text-xs text-(--sub)">64</small>
-                                </label>
-                            </li>
+                <ul class="icons  flex items-center gap-7 text-2xl text-(--tx) lg:shrink-0">
+                    <li><a href="#" class="fav"><i class="bi bi-heart"></i></a></li>
+                    <li><a href="#" class="cart"><i class="bi bi-cart2"></i></a></li>
+                    <li><a href="#" class="user"><i class="bi bi-person"></i></a></li>
+                    <li class="dropdown dropdown-end">
+                        <div tabindex="0" role="button" class="btn btn-sm">
+                            Theme
+                            <svg width="12px" height="12px" class="inline-block h-2 w-2 fill-current opacity-60"
+                                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048">
+                                <path d="M1799 349l242 241-1017 1017L7 590l242-241 775 775 775-775z"></path>
+                            </svg>
+                        </div>
+                        <ul tabindex="-1" class="dropdown-content bg-base-300 rounded-box z-10 w-52 p-2 shadow-2xl">
+                            <li><input type="radio" name="theme-dropdown"
+                                    class="defBtn w-full btn btn-sm btn-block btn-ghost justify-start"
+                                    aria-label="Default" value="default" checked></li>
+                            <li><input type="radio" name="theme-dropdown"
+                                    class="blueBtn w-full btn btn-sm btn-block btn-ghost justify-start"
+                                    aria-label="Blue" value="blue"></li>
+                            <li><input type="radio" name="theme-dropdown"
+                                    class="greenBtn w-full btn btn-sm btn-block btn-ghost justify-start"
+                                    aria-label="Green" value="green"></li>
                         </ul>
-                    </div>
-                </details>
-
-                <details class="drop collapse collapse-arrow rounded-none mt-6">
-                    <summary class="collapse-title flex h-12 items-center border-b border-(--sep)/30 p-0 text-base font-medium text-(--tx) after:end-1! after:top-5!">Screen type</summary>
-                    <div class="collapse-content p-0">
-                        <ul class="mt-4">
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    OLED <small class="text-xs text-(--sub)">88</small>
-                                </label>
-                            </li>
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    LCD <small class="text-xs text-(--sub)">40</small>
-                                </label>
-                            </li>
-                        </ul>
-                    </div>
-                </details>
-
-                <details class="drop collapse collapse-arrow rounded-none mt-6">
-                    <summary class="collapse-title flex h-12 items-center border-b border-(--sep)/30 p-0 text-base font-medium text-(--tx) after:end-1! after:top-5!">Battery capacity</summary>
-                    <div class="collapse-content p-0">
-                        <ul class="mt-4">
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    3000-4000 mAh <small class="text-xs text-(--sub)">52</small>
-                                </label>
-                            </li>
-                            <li>
-                                <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
-                                    <input type="checkbox" class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
-                                    4000+ mAh <small class="text-xs text-(--sub)">76</small>
-                                </label>
-                            </li>
-                        </ul>
-                    </div>
-                </details>
-            </aside>
-            <!-- End Filters -->
-
-            <!-- Start Content -->
-            <section class="content min-w-0">
-
-                <div class="bar flex flex-wrap items-center justify-between gap-3">
-                    <label for="filterToggle" class="filterBtn flex h-10 w-[calc(50%-6px)] cursor-pointer items-center justify-between rounded-md border border-(--sep)/30 px-3 text-sm text-(--tx) lg:hidden">
-                        Filters <i class="bi bi-sliders"></i>
-                    </label>
-
-                    <select class="sort select h-10 w-[calc(50%-6px)] rounded-md border-(--sep)/30 bg-transparent text-sm text-(--tx) shadow-none outline-none lg:w-64">
-                        <option>By rating</option>
-                        <option>Price: low to high</option>
-                        <option>Price: high to low</option>
-                    </select>
-
-                    <p class="count order-last mt-1 w-full text-sm text-(--sub) lg:order-first lg:mt-0 lg:w-auto">
-                        <span class="max-lg:hidden">Selected Products:</span><span class="lg:hidden">Products Result :</span>
-                        <b class="ml-1 text-base font-medium text-(--tx) lg:text-lg">85</b>
-                    </p>
-                </div>
-
-                <div class="cards mt-4 grid grid-cols-2 gap-4 md:grid-cols-3 lg:mt-6">
-
-                <div class="card apple relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/discount/Iphone 14 pro y.png" alt="Apple iPhone 14 Pro 512GB Gold (MQ233)" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Apple iPhone 14 Pro 512GB Gold (MQ233)</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1437</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card apple relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/Iphone 11.png" alt="Apple iPhone 11 128GB White (MQ233)" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Apple iPhone 11 128GB White (MQ233)</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$510</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card apple relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/Iphone 11.png" alt="Apple iPhone 11 128GB White (MQ233)" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Apple iPhone 11 128GB White (MQ233)</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$550</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card apple relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/discount/Iphone 14 pro w (1).png" alt="Apple iPhone 14 Pro 1TB Gold (MQ2V3)" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Apple iPhone 14 Pro 1TB Gold (MQ2V3)</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1499</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card apple relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/discount/Iphone 14 pro y.png" alt="Apple iPhone 14 Pro 1TB Gold (MQ2V3)" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Apple iPhone 14 Pro 1TB Gold (MQ2V3)</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1399</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card apple relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/Iphone 14 pro 1.png" alt="Apple iPhone 14 Pro 128GB Deep Purple (MQ0G3)" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Apple iPhone 14 Pro 128GB Deep Purple (MQ0G3)</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1600</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card apple relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/Iphone 11.png" alt="Apple iPhone 13 mini 128GB Pink (MLK23)" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Apple iPhone 13 mini 128GB Pink (MLK23)</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$850</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card apple relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/Iphone 14 pro b.png" alt="Apple iPhone 14 Pro 256GB Space Black (MQ0T3)" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Apple iPhone 14 Pro 256GB Space Black (MQ0T3)</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1399</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card apple relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/Iphone 14 pro g.png" alt="Apple iPhone 14 Pro 256GB Silver (MQ103)" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Apple iPhone 14 Pro 256GB Silver (MQ103)</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1399</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card samsung hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/samsung-1.png" alt="Samsung Galaxy S23 128GB Phantom Black (SM-S911) #1" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Samsung Galaxy S23 128GB Phantom Black (SM-S911) #1</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1020</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card samsung hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/samsung-2.png" alt="Samsung Galaxy S23 128GB Phantom Black (SM-S911) #2" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Samsung Galaxy S23 128GB Phantom Black (SM-S911) #2</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1040</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card samsung hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/samsung-3.png" alt="Samsung Galaxy S23 128GB Phantom Black (SM-S911) #3" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Samsung Galaxy S23 128GB Phantom Black (SM-S911) #3</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1060</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card samsung hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/samsung-4.png" alt="Samsung Galaxy S23 128GB Phantom Black (SM-S911) #4" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Samsung Galaxy S23 128GB Phantom Black (SM-S911) #4</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1080</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card samsung hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/samsung-5.png" alt="Samsung Galaxy S23 128GB Phantom Black (SM-S911) #5" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Samsung Galaxy S23 128GB Phantom Black (SM-S911) #5</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1100</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card samsung hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/samsung-6.png" alt="Samsung Galaxy S23 128GB Phantom Black (SM-S911) #6" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Samsung Galaxy S23 128GB Phantom Black (SM-S911) #6</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1120</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card samsung hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/samsung-7.png" alt="Samsung Galaxy S23 128GB Phantom Black (SM-S911) #7" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Samsung Galaxy S23 128GB Phantom Black (SM-S911) #7</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1140</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card samsung hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/samsung-8.png" alt="Samsung Galaxy S23 128GB Phantom Black (SM-S911) #8" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Samsung Galaxy S23 128GB Phantom Black (SM-S911) #8</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1160</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card samsung hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/samsung-9.png" alt="Samsung Galaxy S23 128GB Phantom Black (SM-S911) #9" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Samsung Galaxy S23 128GB Phantom Black (SM-S911) #9</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1180</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card xiaomi hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/xiaomi-1.png" alt="Xiaomi 13 Pro 256GB Ceramic White (2210132G) #1" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Xiaomi 13 Pro 256GB Ceramic White (2210132G) #1</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$715</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card xiaomi hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/xiaomi-2.png" alt="Xiaomi 13 Pro 256GB Ceramic White (2210132G) #2" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Xiaomi 13 Pro 256GB Ceramic White (2210132G) #2</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$730</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card xiaomi hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/xiaomi-3.png" alt="Xiaomi 13 Pro 256GB Ceramic White (2210132G) #3" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Xiaomi 13 Pro 256GB Ceramic White (2210132G) #3</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$745</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card xiaomi hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/xiaomi-4.png" alt="Xiaomi 13 Pro 256GB Ceramic White (2210132G) #4" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Xiaomi 13 Pro 256GB Ceramic White (2210132G) #4</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$760</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card xiaomi hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/xiaomi-5.png" alt="Xiaomi 13 Pro 256GB Ceramic White (2210132G) #5" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Xiaomi 13 Pro 256GB Ceramic White (2210132G) #5</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$775</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card xiaomi hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/xiaomi-6.png" alt="Xiaomi 13 Pro 256GB Ceramic White (2210132G) #6" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Xiaomi 13 Pro 256GB Ceramic White (2210132G) #6</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$790</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card xiaomi hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/xiaomi-7.png" alt="Xiaomi 13 Pro 256GB Ceramic White (2210132G) #7" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Xiaomi 13 Pro 256GB Ceramic White (2210132G) #7</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$805</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card xiaomi hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/xiaomi-8.png" alt="Xiaomi 13 Pro 256GB Ceramic White (2210132G) #8" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Xiaomi 13 Pro 256GB Ceramic White (2210132G) #8</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$820</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card xiaomi hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
-                    <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
-                        <input type="checkbox" class="peer hidden">
-                        <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
-                        <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
-                    </label>
-
-                    <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
-                        <img src="../asset/products/xiaomi-9.png" alt="Xiaomi 13 Pro 256GB Ceramic White (2210132G) #9" class="pic h-full w-full object-contain">
-                    </figure>
-
-                    <div class="card-body items-center gap-0 p-0">
-                        <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">Xiaomi 13 Pro 256GB Ceramic White (2210132G) #9</h2>
-                        <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$835</p>
-
-                        <div class="card-actions mt-[19px] w-full justify-center">
-                            <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                </div>
-
-                <!-- صفحه‌بندی -->
-                <div class="pages join mx-auto mt-10 flex w-fit items-center gap-2">
-                    <button class="join-item btn btn-sm h-8 w-8 min-w-8 rounded-md! border-0 bg-transparent px-0 text-(--tx) shadow-none"><i class="bi bi-chevron-left"></i></button>
-                    <button class="join-item btn btn-sm h-8 min-w-8 w-8 rounded-md! border-0 bg-(--search) px-0 text-sm font-medium text-(--tx) shadow-none on bg-(--buy)! text-white!">1</button>
-                    <button class="join-item btn btn-sm h-8 min-w-8 w-8 rounded-md! border-0 bg-(--search) px-0 text-sm font-medium text-(--tx) shadow-none">2</button>
-                    <button class="join-item btn btn-sm h-8 min-w-8 w-8 rounded-md! border-0 bg-(--search) px-0 text-sm font-medium text-(--tx) shadow-none">3</button>
-                    <button class="join-item btn btn-sm btn-disabled h-8 w-8 min-w-8 rounded-md! border-0 bg-transparent px-0 shadow-none">....</button>
-                    <button class="join-item btn btn-sm h-8 min-w-8 w-8 rounded-md! border-0 bg-(--search) px-0 text-sm font-medium text-(--tx) shadow-none">12</button>
-                    <button class="join-item btn btn-sm h-8 w-8 min-w-8 rounded-md! border-0 bg-transparent px-0 text-(--tx) shadow-none"><i class="bi bi-chevron-right"></i></button>
-                </div>
-            </section>
-            <!-- End Content -->
-
+                    </li>
+                </ul>
+
+            </div>
+
+        </header>
+        <!-- End Header -->
+
+        <!-- Start Categories (توی موبایل نیست) -->
+        <div class="Categories hidden h-12 w-full overflow-x-auto bg-(--bar) md:block">
+            <nav class="h-full min-w-max">
+                <ul class="flex h-full items-center justify-center px-4 text-base text-(--bartx) xl:px-0">
+                   
+                </ul>
+            </nav>
         </div>
-    </main>
-    <!-- End products -->
+
+        <!-- End Categories -->
 
 
-    <script src="./main.js"></script>
-</body>
+        <!-- Start products -->
+        <main class="shop mx-auto w-full max-w-360 px-4 pb-16 md:px-8 xl:px-40">
+
+            <!-- مسیر صفحه -->
+            <nav class="crumb flex items-center gap-3 py-6 text-sm text-(--sub)">
+                <a href="../home/index.html" class="hover:text-(--tx)">Home</a>
+                <i class="bi bi-chevron-right text-xs"></i>
+                <a href="#" class="hover:text-(--tx)">Catalog</a>
+                <i class="bi bi-chevron-right text-xs"></i>
+                <span class="text-(--tx)">Smartphones</span>
+            </nav>
+
+            <div class="grid grid-cols-1 gap-x-8 lg:grid-cols-[256px_1fr]">
+
+                <!-- دکمه Filters موبایل: بدون جاوا با peer-checked -->
+                <input id="filterToggle" type="checkbox" class="peer hidden">
+
+                <!-- Start Filters -->
+                <aside
+                    class="filters hidden peer-checked:block max-lg:fixed max-lg:inset-0 max-lg:z-30 max-lg:overflow-y-auto max-lg:bg-(--page) max-lg:p-4 lg:block">
+                    <label for="filterToggle"
+                        class="close mb-4 flex cursor-pointer items-center justify-between text-lg font-medium text-(--tx) lg:hidden">
+                        Filters <i class="bi bi-x-lg"></i>
+                    </label>
+
+                    <details class="drop collapse collapse-arrow rounded-none" open>
+                        <summary
+                            class="collapse-title flex h-12 items-center border-b border-(--sep)/30 p-0 text-base font-medium text-(--tx) after:end-1! after:top-5!">
+                            Price</summary>
+                        <div class="collapse-content p-0">
+                            <div class="mt-6 flex justify-between text-xs text-(--sub)"><span>From</span><span>To</span>
+                            </div>
+                            <div class="mt-2 flex items-center gap-4">
+                                <input type="text" value="1 299"
+                                    class="from h-10 w-full min-w-0 rounded-md border border-(--sep)/30 bg-transparent px-2 text-sm text-(--tx) outline-none">
+                                <span class="h-px w-4 shrink-0 bg-(--sep)/40"></span>
+                                <input type="text" value="1 299"
+                                    class="to h-10 w-full min-w-0 rounded-md border border-(--sep)/30 bg-transparent px-2 text-right text-sm text-(--tx) outline-none">
+                            </div>
+                            <div class="rng relative mt-5 h-4">
+                                <span
+                                    class="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 rounded-full bg-(--sep)/25"></span>
+                                <span
+                                    class="absolute top-1/2 left-0 h-0.5 w-[40%] -translate-y-1/2 rounded-full bg-(--act)"></span>
+                                <input type="range" min="0" max="100" value="40"
+                                    class="range range-xs pointer-events-none absolute inset-0 w-full [--range-p:6px] [--range-thumb-size:16px] [--range-bg:transparent] [--range-fill:0] [--range-thumb:var(--act)] [&::-moz-range-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:pointer-events-auto">
+                                <input type="range" min="0" max="100" value="0"
+                                    class="range range-xs pointer-events-none absolute inset-0 w-full [--range-p:6px] [--range-thumb-size:16px] [--range-bg:transparent] [--range-fill:0] [--range-thumb:var(--act)] [&::-moz-range-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:pointer-events-auto">
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="drop collapse collapse-arrow rounded-none mt-6" open>
+                        <summary
+                            class="collapse-title flex h-12 items-center border-b border-(--sep)/30 p-0 text-base font-medium text-(--tx) after:end-1! after:top-5!">
+                            Brand</summary>
+                        <div class="collapse-content p-0">
+                            <div class="scroll mt-6 max-h-84 overflow-y-auto [scrollbar-width:thin]">
+                                <label
+                                    class="find flex h-10 w-[230px] items-center gap-2 rounded-md bg-(--search) px-3">
+                                    <i class="bi bi-search text-sm text-(--nav)"></i>
+                                    <input type="search" placeholder="Search"
+                                        class="w-full border-0 bg-transparent text-xs text-(--tx) outline-none placeholder:text-(--nav)">
+                                </label>
+                                <ul class="mt-3">
+                                    <li>
+                                        <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                            <input type="checkbox"
+                                                class="appleBox checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]"
+                                                checked>
+                                            Apple <small class="text-xs text-(--sub)">110</small>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                            <input type="checkbox"
+                                                class="samsungBox checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                            Samsung <small class="text-xs text-(--sub)">125</small>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                            <input type="checkbox"
+                                                class="xiaomiBox checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                            Xiaomi <small class="text-xs text-(--sub)">68</small>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                            <input type="checkbox"
+                                                class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                            Poco <small class="text-xs text-(--sub)">44</small>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                            <input type="checkbox"
+                                                class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                            OPPO <small class="text-xs text-(--sub)">36</small>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                            <input type="checkbox"
+                                                class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                            Honor <small class="text-xs text-(--sub)">10</small>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                            <input type="checkbox"
+                                                class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                            Motorola <small class="text-xs text-(--sub)">34</small>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                            <input type="checkbox"
+                                                class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                            Nokia <small class="text-xs text-(--sub)">22</small>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                            <input type="checkbox"
+                                                class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                            Realme <small class="text-xs text-(--sub)">35</small>
+                                        </label>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="drop collapse collapse-arrow rounded-none mt-6" open>
+                        <summary
+                            class="collapse-title flex h-12 items-center border-b border-(--sep)/30 p-0 text-base font-medium text-(--tx) after:end-1! after:top-5!">
+                            Built-in memory</summary>
+                        <div class="collapse-content p-0">
+                            <div class="scroll mt-6 max-h-60 overflow-y-auto [scrollbar-width:thin]">
+                                <label
+                                    class="find flex h-10 w-[230px] items-center gap-2 rounded-md bg-(--search) px-3">
+                                    <i class="bi bi-search text-sm text-(--nav)"></i>
+                                    <input type="search" placeholder="Search"
+                                        class="w-full border-0 bg-transparent text-xs text-(--tx) outline-none placeholder:text-(--nav)">
+                                </label>
+                                <ul class="mt-3">
+                                    <li>
+                                        <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                            <input type="checkbox"
+                                                class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                            16GB <small class="text-xs text-(--sub)">65</small>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                            <input type="checkbox"
+                                                class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                            32GB <small class="text-xs text-(--sub)">123</small>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                            <input type="checkbox"
+                                                class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                            64GB <small class="text-xs text-(--sub)">48</small>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                            <input type="checkbox"
+                                                class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                            128GB <small class="text-xs text-(--sub)">50</small>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                            <input type="checkbox"
+                                                class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                            256GB <small class="text-xs text-(--sub)">24</small>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                            <input type="checkbox"
+                                                class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                            512GB <small class="text-xs text-(--sub)">8</small>
+                                        </label>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="drop collapse collapse-arrow rounded-none mt-6">
+                        <summary
+                            class="collapse-title flex h-12 items-center border-b border-(--sep)/30 p-0 text-base font-medium text-(--tx) after:end-1! after:top-5!">
+                            Protection class</summary>
+                        <div class="collapse-content p-0">
+                            <ul class="mt-4">
+                                <li>
+                                    <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                        <input type="checkbox"
+                                            class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                        IP67 <small class="text-xs text-(--sub)">48</small>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                        <input type="checkbox"
+                                            class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                        IP68 <small class="text-xs text-(--sub)">90</small>
+                                    </label>
+                                </li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="drop collapse collapse-arrow rounded-none mt-6">
+                        <summary
+                            class="collapse-title flex h-12 items-center border-b border-(--sep)/30 p-0 text-base font-medium text-(--tx) after:end-1! after:top-5!">
+                            Screen diagonal</summary>
+                        <div class="collapse-content p-0">
+                            <ul class="mt-4">
+                                <li>
+                                    <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                        <input type="checkbox"
+                                            class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                        6.1" <small class="text-xs text-(--sub)">70</small>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                        <input type="checkbox"
+                                            class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                        6.7" <small class="text-xs text-(--sub)">64</small>
+                                    </label>
+                                </li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="drop collapse collapse-arrow rounded-none mt-6">
+                        <summary
+                            class="collapse-title flex h-12 items-center border-b border-(--sep)/30 p-0 text-base font-medium text-(--tx) after:end-1! after:top-5!">
+                            Screen type</summary>
+                        <div class="collapse-content p-0">
+                            <ul class="mt-4">
+                                <li>
+                                    <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                        <input type="checkbox"
+                                            class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                        OLED <small class="text-xs text-(--sub)">88</small>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                        <input type="checkbox"
+                                            class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                        LCD <small class="text-xs text-(--sub)">40</small>
+                                    </label>
+                                </li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="drop collapse collapse-arrow rounded-none mt-6">
+                        <summary
+                            class="collapse-title flex h-12 items-center border-b border-(--sep)/30 p-0 text-base font-medium text-(--tx) after:end-1! after:top-5!">
+                            Battery capacity</summary>
+                        <div class="collapse-content p-0">
+                            <ul class="mt-4">
+                                <li>
+                                    <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                        <input type="checkbox"
+                                            class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                        3000-4000 mAh <small class="text-xs text-(--sub)">52</small>
+                                    </label>
+                                </li>
+                                <li>
+                                    <label class="flex h-8 cursor-pointer items-center gap-2 text-sm text-(--tx)">
+                                        <input type="checkbox"
+                                            class=" checkbox checkbox-xs rounded-sm border-(--sep)/40 [--chkbg:var(--act)] [--chkfg:#fff]">
+                                        4000+ mAh <small class="text-xs text-(--sub)">76</small>
+                                    </label>
+                                </li>
+                            </ul>
+                        </div>
+                    </details>
+                </aside>
+                <!-- End Filters -->
+
+                <!-- Start Content -->
+                <section class="content min-w-0">
+
+                    <div class="bar flex flex-wrap items-center justify-between gap-3">
+                        <label for="filterToggle"
+                            class="filterBtn flex h-10 w-[calc(50%-6px)] cursor-pointer items-center justify-between rounded-md border border-(--sep)/30 px-3 text-sm text-(--tx) lg:hidden">
+                            Filters <i class="bi bi-sliders"></i>
+                        </label>
+
+                        <select
+                            class="sort select h-10 w-[calc(50%-6px)] rounded-md border-(--sep)/30 bg-transparent text-sm text-(--tx) shadow-none outline-none lg:w-64">
+                            <option>By rating</option>
+                            <option>Price: low to high</option>
+                            <option>Price: high to low</option>
+                        </select>
+
+                        <p class="count order-last mt-1 w-full text-sm text-(--sub) lg:order-first lg:mt-0 lg:w-auto">
+                            <span class="max-lg:hidden">Selected Products:</span><span class="lg:hidden">Products Result
+                                :</span>
+                            <b class="ml-1 text-base font-medium text-(--tx) lg:text-lg">85</b>
+                        </p>
+                    </div>
+
+                    <div class="cards mt-4 grid grid-cols-2 gap-4 md:grid-cols-3 lg:mt-6">
+
+                        <div class="card apple relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/discount/Iphone 14 pro y.png"
+                                    alt="Apple iPhone 14 Pro 512GB Gold (MQ233)"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Apple iPhone 14 Pro 512GB Gold (MQ233)</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1437</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card apple relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/Iphone 11.png" alt="Apple iPhone 11 128GB White (MQ233)"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Apple iPhone 11 128GB White (MQ233)</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$510</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card apple relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/Iphone 11.png" alt="Apple iPhone 11 128GB White (MQ233)"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Apple iPhone 11 128GB White (MQ233)</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$550</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card apple relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/discount/Iphone 14 pro w (1).png"
+                                    alt="Apple iPhone 14 Pro 1TB Gold (MQ2V3)" class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Apple iPhone 14 Pro 1TB Gold (MQ2V3)</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1499</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card apple relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/discount/Iphone 14 pro y.png"
+                                    alt="Apple iPhone 14 Pro 1TB Gold (MQ2V3)" class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Apple iPhone 14 Pro 1TB Gold (MQ2V3)</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1399</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card apple relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/Iphone 14 pro 1.png"
+                                    alt="Apple iPhone 14 Pro 128GB Deep Purple (MQ0G3)"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Apple iPhone 14 Pro 128GB Deep Purple (MQ0G3)</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1600</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card apple relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/Iphone 13 normal.png" alt="Apple iPhone 13 mini 128GB Pink (MLK23)"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Apple iPhone 13 mini 128GB Pink (MLK23)</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$850</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card apple relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/Iphone 14 pro b.png"
+                                    alt="Apple iPhone 14 Pro 256GB Space Black (MQ0T3)"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Apple iPhone 14 Pro 256GB Space Black (MQ0T3)</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1399</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card apple relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/Iphone 14 pro g.png"
+                                    alt="Apple iPhone 14 Pro 256GB Silver (MQ103)"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Apple iPhone 14 Pro 256GB Silver (MQ103)</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1399</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card samsung hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/Samsung Galaxy Smartphone Cutout.png"
+                                    alt="Samsung Galaxy S23 128GB Phantom Black (SM-S911) #1"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Samsung Galaxy S23 128GB Phantom Black (SM-S911) </h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1020</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card samsung hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/Galaxy S24 Ultra Product Render.png"
+                                    alt="Samsung Galaxy S23 128GB Phantom Black (SM-S911) #2"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Samsung Galaxy S24ultra 128GB Black (SM-S911) </h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1040</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card samsung hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/Foldable Galaxy Flip Phone Duo.png"
+                                    alt="Samsung Galaxy S23 128GB Phantom Black (SM-S911) #3"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Samsung Galaxy zflip-6 256GB Phantom Black </h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1060</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card samsung hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/galaxy z-fold.png"
+                                    alt="Samsung Galaxy S23 128GB Phantom Black (SM-S911) #4"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Samsung Galaxy z-fold-5 256GB Phantom Silver (SM-S7656) </h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1080</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card samsung hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/samsung-5.png"
+                                    alt="Samsung Galaxy S23 128GB Phantom Black (SM-S911) #5"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Samsung Galaxy S23 128GB Phantom Black (SM-S911) #5</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1100</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card samsung hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/samsung-6.png"
+                                    alt="Samsung Galaxy S23 128GB Phantom Black (SM-S911) #6"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Samsung Galaxy S23 128GB Phantom Black (SM-S911) #6</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1120</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card samsung hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/samsung-7.png"
+                                    alt="Samsung Galaxy S23 128GB Phantom Black (SM-S911) #7"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Samsung Galaxy S23 128GB Phantom Black (SM-S911) #7</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1140</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card samsung hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/samsung-8.png"
+                                    alt="Samsung Galaxy S23 128GB Phantom Black (SM-S911) #8"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Samsung Galaxy S23 128GB Phantom Black (SM-S911) #8</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1160</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card samsung hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/samsung-9.png"
+                                    alt="Samsung Galaxy S23 128GB Phantom Black (SM-S911) #9"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Samsung Galaxy S23 128GB Phantom Black (SM-S911) #9</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$1180</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card xiaomi hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/xiaomi-1.png"
+                                    alt="Xiaomi 13 Pro 256GB Ceramic White (2210132G) #1"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Xiaomi 13 Pro 256GB Ceramic White (2210132G) #1</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$715</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card xiaomi hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/xiaomi-2.png"
+                                    alt="Xiaomi 13 Pro 256GB Ceramic White (2210132G) #2"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Xiaomi 13 Pro 256GB Ceramic White (2210132G) #2</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$730</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card xiaomi hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/xiaomi-3.png"
+                                    alt="Xiaomi 13 Pro 256GB Ceramic White (2210132G) #3"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Xiaomi 13 Pro 256GB Ceramic White (2210132G) #3</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$745</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card xiaomi hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/xiaomi-4.png"
+                                    alt="Xiaomi 13 Pro 256GB Ceramic White (2210132G) #4"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Xiaomi 13 Pro 256GB Ceramic White (2210132G) #4</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$760</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card xiaomi hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/xiaomi-5.png"
+                                    alt="Xiaomi 13 Pro 256GB Ceramic White (2210132G) #5"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Xiaomi 13 Pro 256GB Ceramic White (2210132G) #5</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$775</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card xiaomi hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/xiaomi-6.png"
+                                    alt="Xiaomi 13 Pro 256GB Ceramic White (2210132G) #6"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Xiaomi 13 Pro 256GB Ceramic White (2210132G) #6</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$790</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card xiaomi hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/xiaomi-7.png"
+                                    alt="Xiaomi 13 Pro 256GB Ceramic White (2210132G) #7"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Xiaomi 13 Pro 256GB Ceramic White (2210132G) #7</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$805</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card xiaomi hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/xiaomi-8.png"
+                                    alt="Xiaomi 13 Pro 256GB Ceramic White (2210132G) #8"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Xiaomi 13 Pro 256GB Ceramic White (2210132G) #8</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$820</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card xiaomi hide relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+                            <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                                <input type="checkbox" class="peer hidden">
+                                <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                                <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                            </label>
+
+                            <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                                <img src="../asset/products/xiaomi-9.png"
+                                    alt="Xiaomi 13 Pro 256GB Ceramic White (2210132G) #9"
+                                    class="pic h-full w-full object-contain">
+                            </figure>
+
+                            <div class="card-body items-center gap-0 p-0">
+                                <h2
+                                    class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                                    Xiaomi 13 Pro 256GB Ceramic White (2210132G) #9</h2>
+                                <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">$835</p>
+
+                                <div class="card-actions mt-[19px] w-full justify-center">
+                                    <button
+                                        class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">Buy
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- صفحه‌بندی -->
+                    <div class="pages join mx-auto mt-10 flex w-fit items-center gap-2">
+                        <button
+                            class="join-item btn btn-sm h-8 w-8 min-w-8 rounded-md! border-0 bg-transparent px-0 text-(--tx) shadow-none"><i
+                                class="bi bi-chevron-left"></i></button>
+                        <button
+                            class="join-item btn btn-sm h-8 min-w-8 w-8 rounded-md! border-0 bg-(--search) px-0 text-sm font-medium text-(--tx) shadow-none on bg-(--buy)! text-white!">1</button>
+                        <button
+                            class="join-item btn btn-sm h-8 min-w-8 w-8 rounded-md! border-0 bg-(--search) px-0 text-sm font-medium text-(--tx) shadow-none">2</button>
+                        <button
+                            class="join-item btn btn-sm h-8 min-w-8 w-8 rounded-md! border-0 bg-(--search) px-0 text-sm font-medium text-(--tx) shadow-none">3</button>
+                        <button
+                            class="join-item btn btn-sm btn-disabled h-8 w-8 min-w-8 rounded-md! border-0 bg-transparent px-0 shadow-none">....</button>
+                        <button
+                            class="join-item btn btn-sm h-8 min-w-8 w-8 rounded-md! border-0 bg-(--search) px-0 text-sm font-medium text-(--tx) shadow-none">12</button>
+                        <button
+                            class="join-item btn btn-sm h-8 w-8 min-w-8 rounded-md! border-0 bg-transparent px-0 text-(--tx) shadow-none"><i
+                                class="bi bi-chevron-right"></i></button>
+                    </div>
+                </section>
+                <!-- End Content -->
+
+            </div>
+        </main>
+        <!-- End products -->
+
+
+
+         <!-- Start Footer -->
+
+    <footer
+        class="foot bg-(--foot) px-4 py-[51px] text-white md:px-8 xl:px-[max(160px,calc(50%-560px))] xl:py-[102px]">
+
+        <div
+            class="cols grid grid-cols-1 justify-items-center gap-8 text-center md:grid-cols-3 md:justify-items-start md:text-left xl:grid-cols-[497px_329px_1fr] xl:gap-0">
+            <section class="about flex flex-col items-center md:items-start">
+                <a href="#" class="logo block h-8 w-24">
+                    <img src="../asset/featur/Logooooo.png" alt="">
+                </a>
+                <p class="txt mt-5 max-w-96 text-sm leading-6 md:mt-2.5">We are a residential interior design firm
+                    located in
+                    Portland. Our boutique-studio offers more than</p>
+            </section>
+
+            <nav class="srv">
+                <h3 class="ttl text-base leading-6 font-semibold">Services</h3>
+                <ul class="mt-1 text-sm leading-[34px] xl:leading-8">
+                    <li><a href="#">Bonus program</a></li>
+                    <li><a href="#">Gift cards</a></li>
+                    <li><a href="#">Credit and payment</a></li>
+                    <li><a href="#">Service contracts</a></li>
+                    <li><a href="#">Non-cash account</a></li>
+                    <li><a href="#">Payment</a></li>
+                </ul>
+            </nav>
+
+            <nav class="help">
+                <h3 class="ttl text-base leading-6 font-semibold">Assistance to the buyer</h3>
+                <ul class="mt-1 text-sm leading-[34px] xl:leading-8">
+                    <li><a href="#">Find an order</a></li>
+                    <li><a href="#">Terms of delivery</a></li>
+                    <li><a href="#">Exchange and return of goods</a></li>
+                    <li><a href="#">Guarantee</a></li>
+                    <li><a href="#">Frequently asked questions</a></li>
+                    <li><a href="#">Terms of use of the site</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <nav class="social mt-8 flex justify-center gap-7 text-2xl md:justify-start xl:mt-6 xl:gap-[34px] xl:text-lg">
+            <a href="#" class="tw"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="fb"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="tt"><i class="bi bi-tiktok"></i></a>
+            <a href="#" class="ig"><i class="bi bi-instagram"></i></a>
+        </nav>
+
+    </footer>
+
+
+    <!-- End Footer -->
+        <script src="./main.js"></script>
+    </body>
+
 </html>
