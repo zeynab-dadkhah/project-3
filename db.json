@@ -218,5 +218,169 @@
         "price": "$1499",
         "image": "../asset/discount/Iphone 14 pro y.png"
     }
+],
+"products": [
+    {
+        "brand": "apple",
+        "title": "Apple iPhone 14 Pro 512GB Gold (MQ233)",
+        "price": "$1437",
+        "image": "../asset/discount/Iphone 14 pro y.png"
+    },
+    {
+        "brand": "apple",
+        "title": "Apple iPhone 11 128GB White (MQ233)",
+        "price": "$510",
+        "image": "../asset/products/Iphone 11.png"
+    },
+    {
+        "brand": "apple",
+        "title": "Apple iPhone 11 128GB White (MQ233)",
+        "price": "$550",
+        "image": "../asset/products/Iphone 11.png"
+    },
+    {
+        "brand": "apple",
+        "title": "Apple iPhone 14 Pro 1TB Gold (MQ2V3)",
+        "price": "$1499",
+        "image": "../asset/discount/Iphone 14 pro w (1).png"
+    },
+    {
+        "brand": "apple",
+        "title": "Apple iPhone 14 Pro 1TB Gold (MQ2V3)",
+        "price": "$1399",
+        "image": "../asset/discount/Iphone 14 pro y.png"
+    },
+    {
+        "brand": "apple",
+        "title": "Apple iPhone 14 Pro 128GB Deep Purple (MQ0G3)",
+        "price": "$1600",
+        "image": "../asset/products/Iphone 14 pro 1.png"
+    },
+    {
+        "brand": "apple",
+        "title": "Apple iPhone 13 mini 128GB Pink (MLK23)",
+        "price": "$850",
+        "image": "../asset/products/Iphone 13 normal.png"
+    },
+    {
+        "brand": "apple",
+        "title": "Apple iPhone 14 Pro 256GB Space Black (MQ0T3)",
+        "price": "$1399",
+        "image": "../asset/products/Iphone 14 pro b.png"
+    },
+    {
+        "brand": "apple",
+        "title": "Apple iPhone 14 Pro 256GB Silver (MQ103)",
+        "price": "$1399",
+        "image": "../asset/products/Iphone 14 pro g.png"
+    },
+    {
+        "brand": "samsung",
+        "title": "Samsung Galaxy S23 128GB Phantom Black (SM-S911)",
+        "price": "$1020",
+        "image": "../asset/products/Samsung Galaxy Smartphone Cutout.png"
+    },
+    {
+        "brand": "samsung",
+        "title": "Samsung Galaxy S24ultra 128GB Black (SM-S911)",
+        "price": "$1040",
+        "image": "../asset/products/Galaxy S24 Ultra Product Render.png"
+    },
+    {
+        "brand": "samsung",
+        "title": "Samsung Galaxy zflip-6 256GB Phantom Black",
+        "price": "$1060",
+        "image": "../asset/products/Foldable Galaxy Flip Phone Duo.png"
+    },
+    {
+        "brand": "samsung",
+        "title": "Samsung Galaxy z-fold-5 256GB Phantom Silver (SM-S7656)",
+        "price": "$1080",
+        "image": "../asset/products/galaxy z-fold.png"
+    },
+    {
+        "brand": "samsung",
+        "title": "Samsung Galaxy S23 128GB Phantom Black (SM-S911) #5",
+        "price": "$1100",
+        "image": "../asset/products/samsung-5.png"
+    },
+    {
+        "brand": "samsung",
+        "title": "Samsung Galaxy S23 128GB Phantom Black (SM-S911) #6",
+        "price": "$1120",
+        "image": "../asset/products/samsung-6.png"
+    },
+    {
+        "brand": "samsung",
+        "title": "Samsung Galaxy S23 128GB Phantom Black (SM-S911) #7",
+        "price": "$1140",
+        "image": "../asset/products/samsung-7.png"
+    },
+    {
+        "brand": "samsung",
+        "title": "Samsung Galaxy S23 128GB Phantom Black (SM-S911) #8",
+        "price": "$1160",
+        "image": "../asset/products/samsung-8.png"
+    },
+    {
+        "brand": "samsung",
+        "title": "Samsung Galaxy S23 128GB Phantom Black (SM-S911) #9",
+        "price": "$1180",
+        "image": "../asset/products/samsung-9.png"
+    },
+    {
+        "brand": "xiaomi",
+        "title": "Xiaomi 13 Pro 256GB Ceramic White (2210132G) #1",
+        "price": "$715",
+        "image": "../asset/products/xiaomi-1.png"
+    },
+    {
+        "brand": "xiaomi",
+        "title": "Xiaomi 13 Pro 256GB Ceramic White (2210132G) #2",
+        "price": "$730",
+        "image": "../asset/products/xiaomi-2.png"
+    },
+    {
+        "brand": "xiaomi",
+        "title": "Xiaomi 13 Pro 256GB Ceramic White (2210132G) #3",
+        "price": "$745",
+        "image": "../asset/products/xiaomi-3.png"
+    },
+    {
+        "brand": "xiaomi",
+        "title": "Xiaomi 13 Pro 256GB Ceramic White (2210132G) #4",
+        "price": "$760",
+        "image": "../asset/products/xiaomi-4.png"
+    },
+    {
+        "brand": "xiaomi",
+        "title": "Xiaomi 13 Pro 256GB Ceramic White (2210132G) #5",
+        "price": "$775",
+        "image": "../asset/products/xiaomi-5.png"
+    },
+    {
+        "brand": "xiaomi",
+        "title": "Xiaomi 13 Pro 256GB Ceramic White (2210132G) #6",
+        "price": "$790",
+        "image": "../asset/products/xiaomi-6.png"
+    },
+    {
+        "brand": "xiaomi",
+        "title": "Xiaomi 13 Pro 256GB Ceramic White (2210132G) #7",
+        "price": "$805",
+        "image": "../asset/products/xiaomi-7.png"
+    },
+    {
+        "brand": "xiaomi",
+        "title": "Xiaomi 13 Pro 256GB Ceramic White (2210132G) #8",
+        "price": "$820",
+        "image": "../asset/products/xiaomi-8.png"
+    },
+    {
+        "brand": "xiaomi",
+        "title": "Xiaomi 13 Pro 256GB Ceramic White (2210132G) #9",
+        "price": "$835",
+        "image": "../asset/products/xiaomi-9.png"
+    }
 ]
 }
