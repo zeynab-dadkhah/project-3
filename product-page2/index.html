@@ -160,10 +160,146 @@
 
     <!-- End Categories -->
 
-    <!-- Start page -->
-    <main class="page"></main>
-    <!-- End page -->
+   <!-- Start page -->
+    <main class="page mx-auto w-full max-w-360 px-4 pb-20 md:px-8 xl:px-40">
 
+        <!-- مسیر صفحه (توی موبایل نیست) -->
+        <nav class="crumb hidden items-center gap-3 py-6 text-sm text-(--sub) md:flex">
+            <a href="../home/index.html" class="hover:text-(--tx)">Home</a>
+            <i class="bi bi-chevron-right text-xs"></i>
+            <a href="#" class="hover:text-(--tx)">Catalog</a>
+            <i class="bi bi-chevron-right text-xs"></i>
+            <a href="../products/index.html" class="hover:text-(--tx)">Smartphones</a>
+            <i class="bi bi-chevron-right text-xs"></i>
+            <a href="#" class="hover:text-(--tx)">Apple</a>
+            <i class="bi bi-chevron-right text-xs"></i>
+            <span class="text-(--tx)">iPhone 14 Pro Max</span>
+        </nav>
+
+        <!-- Start Item -->
+        <section class="item mt-11 grid grid-cols-1 gap-y-12 md:mt-6 xl:grid-cols-[536px_1fr] xl:items-center xl:gap-x-12">
+
+            <!-- عکس‌ها: موبایل عکس بزرگ بالا و کوچیکا پایین | دسکتاپ کوچیک سمت چپ -->
+            <div class="gal flex flex-col gap-8 xl:flex-row-reverse xl:items-start xl:gap-12">
+                <figure class="big mx-auto h-[350px] w-[280px] shrink-0 md:h-[516px] md:w-[413px]">
+                    <img src="../asset/products/Iphone 14 pro 1.png" alt="Apple iPhone 14 Pro Max" class="pic h-full w-full object-contain">
+                </figure>
+
+                <ul class="thumbs flex justify-between md:mx-auto md:w-[413px] xl:mx-0 xl:w-[75px] xl:flex-col xl:justify-start xl:gap-6">
+                        <li><button class="thumb block h-[70px] w-[57px] overflow-hidden rounded-md border border-(--act) md:h-23 md:w-[75px]"><img src="../asset/products/Iphone 14 pro 1.png" alt="Apple iPhone 14 Pro Max" class="h-full w-full object-contain"></button></li>
+                        <li><button class="thumb block h-[70px] w-[57px] overflow-hidden rounded-md border border-transparent md:h-23 md:w-[75px]"><img src="../asset/products/Iphone 14 pro b.png" alt="Apple iPhone 14 Pro Max" class="h-full w-full object-contain"></button></li>
+                        <li><button class="thumb block h-[70px] w-[57px] overflow-hidden rounded-md border border-transparent md:h-23 md:w-[75px]"><img src="../asset/products/Iphone 14 pro g.png" alt="Apple iPhone 14 Pro Max" class="h-full w-full object-contain"></button></li>
+                        <li><button class="thumb block h-[70px] w-[57px] overflow-hidden rounded-md border border-transparent md:h-23 md:w-[75px]"><img src="../asset/discount/Iphone 14 pro w (1).png" alt="Apple iPhone 14 Pro Max" class="h-full w-full object-contain"></button></li>
+                </ul>
+            </div>
+
+            <!-- اطلاعات محصول -->
+            <div class="info">
+                <h1 class="name text-[40px] leading-[1.15] font-semibold text-(--tx)">Apple iPhone 14 Pro Max</h1>
+
+                <p class="cost mt-8 flex items-baseline gap-4 xl:mt-6">
+                    <b class="now text-[32px] font-medium text-(--tx)">$1399</b>
+                    <s class="old text-2xl text-(--sub)">$1499</s>
+                </p>
+
+                <div class="color mt-6 flex items-center gap-3 xl:mt-6">
+                    <span class="mr-2 text-base text-(--tx) xl:text-sm">Select color :</span>
+                    <label class="dot cursor-pointer">
+                        <input type="radio" name="color" class="peer sr-only" checked>
+                        <span class="block size-9 rounded-full ring-(--act) ring-offset-2 ring-offset-(--page) peer-checked:ring-2 xl:size-8" style="background: #000000"></span>
+                    </label>
+                    <label class="dot cursor-pointer">
+                        <input type="radio" name="color" class="peer sr-only">
+                        <span class="block size-9 rounded-full ring-(--act) ring-offset-2 ring-offset-(--page) peer-checked:ring-2 xl:size-8" style="background: #7E22CE"></span>
+                    </label>
+                    <label class="dot cursor-pointer">
+                        <input type="radio" name="color" class="peer sr-only">
+                        <span class="block size-9 rounded-full ring-(--act) ring-offset-2 ring-offset-(--page) peer-checked:ring-2 xl:size-8" style="background: #E50000"></span>
+                    </label>
+                    <label class="dot cursor-pointer">
+                        <input type="radio" name="color" class="peer sr-only">
+                        <span class="block size-9 rounded-full ring-(--act) ring-offset-2 ring-offset-(--page) peer-checked:ring-2 xl:size-8" style="background: #E5B100"></span>
+                    </label>
+                    <label class="dot cursor-pointer">
+                        <input type="radio" name="color" class="peer sr-only">
+                        <span class="block size-9 rounded-full ring-(--act) ring-offset-2 ring-offset-(--page) peer-checked:ring-2 xl:size-8" style="background: #E6E6E6"></span>
+                    </label>
+                </div>
+
+                <div class="mem mt-6 grid grid-cols-4 gap-2.5 xl:mt-5 xl:flex xl:gap-5">
+                    <label class="size cursor-pointer">
+                        <input type="radio" name="mem" class="peer sr-only" disabled>
+                        <span class="flex h-12 items-center justify-center rounded-lg border border-(--sep)/30 text-sm text-(--tx) peer-checked:border-(--act) peer-disabled:cursor-default peer-disabled:border-(--sep)/15 peer-disabled:text-(--sub)/50 xl:w-[94.4px]">128GB</span>
+                    </label>
+                    <label class="size cursor-pointer">
+                        <input type="radio" name="mem" class="peer sr-only">
+                        <span class="flex h-12 items-center justify-center rounded-lg border border-(--sep)/30 text-sm text-(--tx) peer-checked:border-(--act) peer-disabled:cursor-default peer-disabled:border-(--sep)/15 peer-disabled:text-(--sub)/50 xl:w-[94.4px]">256GB</span>
+                    </label>
+                    <label class="size cursor-pointer">
+                        <input type="radio" name="mem" class="peer sr-only">
+                        <span class="flex h-12 items-center justify-center rounded-lg border border-(--sep)/30 text-sm text-(--tx) peer-checked:border-(--act) peer-disabled:cursor-default peer-disabled:border-(--sep)/15 peer-disabled:text-(--sub)/50 xl:w-[94.4px]">512GB</span>
+                    </label>
+                    <label class="size cursor-pointer">
+                        <input type="radio" name="mem" class="peer sr-only" checked>
+                        <span class="flex h-12 items-center justify-center rounded-lg border border-(--sep)/30 text-sm text-(--tx) peer-checked:border-(--act) peer-disabled:cursor-default peer-disabled:border-(--sep)/15 peer-disabled:text-(--sub)/50 xl:w-[94.4px]">1TB</span>
+                    </label>
+                </div>
+
+                <ul class="specs mt-6 grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4">
+                    <li class="flex h-16 items-center gap-2 rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white px-3">
+                        <i class="bi bi-phone text-xl text-(--tx)"></i>
+                        <p class="text-sm leading-[18px] font-medium text-(--tx)"><span class="block font-normal text-(--nav)">Screen size</span>6.7"</p>
+                    </li>
+                    <li class="flex h-16 items-center gap-2 rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white px-3">
+                        <i class="bi bi-cpu text-xl text-(--tx)"></i>
+                        <p class="text-sm leading-[18px] font-medium text-(--tx)"><span class="block font-normal text-(--nav)">CPU</span>Apple A16 Bionic</p>
+                    </li>
+                    <li class="flex h-16 items-center gap-2 rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white px-3">
+                        <i class="bi bi-cpu-fill text-xl text-(--tx)"></i>
+                        <p class="text-sm leading-[18px] font-medium text-(--tx)"><span class="block font-normal text-(--nav)">Number of Cores</span>6</p>
+                    </li>
+                    <li class="flex h-16 items-center gap-2 rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white px-3">
+                        <i class="bi bi-camera text-xl text-(--tx)"></i>
+                        <p class="text-sm leading-[18px] font-medium text-(--tx)"><span class="block font-normal text-(--nav)">Main camera</span>48-12 -12 MP</p>
+                    </li>
+                    <li class="flex h-16 items-center gap-2 rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white px-3">
+                        <i class="bi bi-camera-fill text-xl text-(--tx)"></i>
+                        <p class="text-sm leading-[18px] font-medium text-(--tx)"><span class="block font-normal text-(--nav)">Front-camera</span>12 MP</p>
+                    </li>
+                    <li class="flex h-16 items-center gap-2 rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white px-3">
+                        <i class="bi bi-battery-full text-xl text-(--tx)"></i>
+                        <p class="text-sm leading-[18px] font-medium text-(--tx)"><span class="block font-normal text-(--nav)">Battery capacity</span>4323 mAh</p>
+                    </li>
+                </ul>
+
+                <p class="desc mt-6 text-sm leading-6 text-(--tx)/70">Enhanced capabilities thanks to an enlarged display of 6.7 inches and work without recharging throughout the day. Incredible photos as in weak, yes and in bright light using the new system with two cameras <a href="#" class="more text-(--tx) underline">more...</a></p>
+
+                <div class="actions mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-[260px_260px]">
+                    <button class="btn wish h-14 w-full rounded-lg border border-(--act) bg-transparent text-base font-medium text-(--tx) shadow-none">Add to Wishlist</button>
+                    <button class="btn cart h-14 w-full rounded-lg border-0 bg-(--buy) text-base font-medium text-white shadow-none">Add to Card</button>
+                </div>
+
+                <ul class="perks mt-8 grid grid-cols-3 gap-4">
+                    <li class="flex flex-col items-center gap-3 text-center xl:flex-row xl:text-left">
+                        <i class="bi bi-truck grid size-14 shrink-0 place-items-center rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white text-xl text-(--nav)"></i>
+                        <p class="text-sm leading-[18px] text-(--sub)">Free Delivery<b class="block font-medium text-(--tx)">1-2 day</b></p>
+                    </li>
+                    <li class="flex flex-col items-center gap-3 text-center xl:flex-row xl:text-left">
+                        <i class="bi bi-shop grid size-14 shrink-0 place-items-center rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white text-xl text-(--nav)"></i>
+                        <p class="text-sm leading-[18px] text-(--sub)">In Stock<b class="block font-medium text-(--tx)">Today</b></p>
+                    </li>
+                    <li class="flex flex-col items-center gap-3 text-center xl:flex-row xl:text-left">
+                        <i class="bi bi-patch-check grid size-14 shrink-0 place-items-center rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white text-xl text-(--nav)"></i>
+                        <p class="text-sm leading-[18px] text-(--sub)">Guaranteed<b class="block font-medium text-(--tx)">1 year</b></p>
+                    </li>
+                </ul>
+            </div>
+
+        </section>
+        <!-- End Item -->
+
+    </main>
+    <!-- End page -->
 
 
 
