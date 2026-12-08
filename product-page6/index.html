@@ -4,8 +4,456 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-element-bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
 </head>
-<body>
+<!-- رنگ هر تم اینجا تعریف شده:
+گروه اول = تم دیفالت
+ گروه دوم (blue) تم ابی
+ گروه سوم (green) = تم سبز
+    -->
+
+<body class="bg-(--page)
+    [--search:#F5F5F5] [--nav:#A4A4A4] [--act:#000000]
+    [--tx:#000000] [--sub:#909090] [--bar:#2E2E2E]
+    [--bartx:#BFBFBF] [--barhv:#FFFFFF] [--sep:#6B6B6B]
+    [--hero:#211C24] [--tag:#6F6F6F] [--dsub:#909090]
+    [--hbd:#909090] [--soft1:#EDEDED] [--vis:#353535]
+    [--soft2:#FAFAFA] [--item:#EDEDED] [--page:#FFFFFF]
+    [--card:#F6F6F6] [--buy:#000000] [--t2:#F9F9F9]
+    [--t3:#EAEAEA] [--t4:#2C2C2C] [--g1:#171717]
+    [--g2:#2C2C2C] [--g3:#2E2E2E] [--sumsub:#787878]
+    [--sumbtn:#2C2C2C] [--foot:#000000]
+
+    [&.blue]:[--search:#EFF6FF] [&.blue]:[--nav:#64748B] [&.blue]:[--act:#2563EB]
+    [&.blue]:[--tx:#14213D] [&.blue]:[--sub:#64748B] [&.blue]:[--bar:#2563EB]
+    [&.blue]:[--bartx:#FFFFFF] [&.blue]:[--barhv:#14213D] [&.blue]:[--sep:#38BDF8]
+    [&.blue]:[--hero:#14213D] [&.blue]:[--tag:#38BDF8] [&.blue]:[--dsub:#EFF6FF]
+    [&.blue]:[--hbd:#38BDF8] [&.blue]:[--soft1:#EFF6FF] [&.blue]:[--vis:#2563EB]
+    [&.blue]:[--soft2:#FFFFFF] [&.blue]:[--item:#EFF6FF] [&.blue]:[--page:#EFF6FF]
+    [&.blue]:[--card:#FFFFFF] [&.blue]:[--buy:#2563EB] [&.blue]:[--t2:#EFF6FF]
+    [&.blue]:[--t3:#DBEAFE] [&.blue]:[--t4:#2563EB] [&.blue]:[--g1:#14213D]
+    [&.blue]:[--g2:#2563EB] [&.blue]:[--g3:#38BDF8] [&.blue]:[--sumsub:#EFF6FF]
+    [&.blue]:[--sumbtn:transparent] [&.blue]:[--foot:#14213D]
+
+    [&.green]:[--search:#ECFDF5] [&.green]:[--nav:#64748B] [&.green]:[--act:#10B981]
+    [&.green]:[--tx:#164E45] [&.green]:[--sub:#64748B] [&.green]:[--bar:#10B981]
+    [&.green]:[--bartx:#164E45] [&.green]:[--barhv:#FFFFFF] [&.green]:[--sep:#164E45]
+    [&.green]:[--hero:#164E45] [&.green]:[--tag:#10B981] [&.green]:[--dsub:#ECFDF5]
+    [&.green]:[--hbd:#10B981] [&.green]:[--soft1:#ECFDF5] [&.green]:[--vis:#164E45]
+    [&.green]:[--soft2:#FFFFFF] [&.green]:[--item:#ECFDF5] [&.green]:[--page:#ECFDF5]
+    [&.green]:[--card:#FFFFFF] [&.green]:[--buy:#10B981] [&.green]:[--t2:#ECFDF5]
+    [&.green]:[--t3:#D1FAE5] [&.green]:[--t4:#164E45] [&.green]:[--g1:#164E45]
+    [&.green]:[--g2:#164E45] [&.green]:[--g3:#10B981] [&.green]:[--sumsub:#ECFDF5]
+    [&.green]:[--sumbtn:transparent] [&.green]:[--foot:#164E45]
+">
+    <!-- Start Header -->
+    <header
+        class="top relative mx-auto flex h-23 w-full max-w-360 items-center justify-between gap-3 bg-white px-4 md:px-8 lg:h-22 xl:px-40">
+
+        <a href="#" class="logo block h-8 w-24 shrink-0">
+            <img src="../asset/logo/Logo (1).png" alt="">
+        </a>
+
+        <!-- دکمه همبرگری: بدون جاوا با peer-checked کار می‌کنه (فقط زیر lg دیده می‌شه) -->
+        <input id="menuToggle" type="checkbox" class="peer hidden">
+        <label for="menuToggle" class="burger cursor-pointer text-4xl text-(--tx) lg:hidden"><i
+                class="bi bi-list"></i></label>
+
+        <div
+            class="panel absolute inset-x-0 top-full z-20 hidden flex-col gap-6 bg-white p-4 shadow-lg peer-checked:flex md:px-8 lg:static lg:flex lg:flex-1 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:p-0 lg:shadow-none">
+
+            <label
+                class="search flex h-14 w-full items-center gap-3 rounded-lg bg-(--search) px-4 lg:max-w-108.25">
+                <i class="bi bi-search text-base text-(--nav)"></i>
+                <input type="search" placeholder="Search"
+                    class="w-full  border-0 bg-transparent text-sm text-(--tx) outline-none placeholder:text-(--nav)">
+            </label>
+
+            <div class="links lg:shrink-0">
+                <nav>
+                    <ul class="flex flex-col gap-4 text-base text-(--nav) lg:flex-row lg:gap-10">
+                        <li><a href="../home/index.html" class="text-(--act)">Home</a></li>
+                        <li><a href="#" class="hover:text-(--act)">About</a></li>
+                        <li><a href="#" class="hover:text-(--act)">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-(--act)">Blog</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <ul class="icons  flex items-center gap-7 text-2xl text-(--tx) lg:shrink-0">
+                <li><a href="#" class="fav"><i class="bi bi-heart"></i></a></li>
+                <li><a href="#" class="cart"><i class="bi bi-cart2"></i></a></li>
+                <li><a href="#" class="user"><i class="bi bi-person"></i></a></li>
+                <li class="dropdown dropdown-end">
+                    <div tabindex="0" role="button" class="btn btn-sm">
+                        Theme
+                        <svg width="12px" height="12px" class="inline-block h-2 w-2 fill-current opacity-60"
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048">
+                            <path d="M1799 349l242 241-1017 1017L7 590l242-241 775 775 775-775z"></path>
+                        </svg>
+                    </div>
+                    <ul tabindex="-1" class="dropdown-content bg-base-300 rounded-box z-10 w-52 p-2 shadow-2xl">
+                        <li><input type="radio" name="theme-dropdown"
+                                class="defBtn w-full btn btn-sm btn-block btn-ghost justify-start"
+                                aria-label="Default" value="default" checked></li>
+                        <li><input type="radio" name="theme-dropdown"
+                                class="blueBtn w-full btn btn-sm btn-block btn-ghost justify-start" aria-label="Blue"
+                                value="blue"></li>
+                        <li><input type="radio" name="theme-dropdown"
+                                class="greenBtn w-full btn btn-sm btn-block btn-ghost justify-start"
+                                aria-label="Green" value="green"></li>
+                    </ul>
+                </li>
+            </ul>
+
+        </div>
+
+    </header>
+    <!-- End Header -->
+
+    <!-- Start Categories (توی موبایل نیست) -->
+    <div class="Categories hidden h-12 w-full overflow-x-auto bg-(--bar) md:block">
+        <nav class="h-full min-w-max">
+            <ul class="flex h-full items-center justify-center px-4 text-base text-(--bartx) xl:px-0">
+               
+            </ul>
+        </nav>
+    </div>
+
+    <!-- End Categories -->
+
+    <!-- Start page -->
+    <main class="page mx-auto w-full max-w-360 px-4 pb-20 md:px-8 xl:px-40">
+
+        <!-- مسیر صفحه (توی موبایل نیست) -->
+        <nav class="crumb hidden items-center gap-3 py-6 text-sm text-(--sub) md:flex">
+            <a href="../home/index.html" class="hover:text-(--tx)">Home</a>
+            <i class="bi bi-chevron-right text-xs"></i>
+            <a href="#" class="hover:text-(--tx)">Catalog</a>
+            <i class="bi bi-chevron-right text-xs"></i>
+            <a href="../smartwatches/index.html" class="hover:text-(--tx)">Smart Watches</a>
+            <i class="bi bi-chevron-right text-xs"></i>
+            <a href="#" class="hover:text-(--tx)">Apple</a>
+            <i class="bi bi-chevron-right text-xs"></i>
+            <span class="text-(--tx)">Watch Series 9</span>
+        </nav>
+
+        <!-- Start Item -->
+        <section class="item mt-11 grid grid-cols-1 gap-y-12 md:mt-6 xl:grid-cols-[536px_1fr] xl:items-center xl:gap-x-12">
+
+            <!-- عکس‌ها: موبایل عکس بزرگ بالا و کوچیکا پایین | دسکتاپ کوچیکا سمت چپ -->
+            <div class="gal flex flex-col gap-8 xl:flex-row-reverse xl:items-start xl:gap-12">
+                <figure class="big mx-auto h-[350px] w-[280px] shrink-0 md:h-[516px] md:w-[413px]">
+                    <img src="../asset/discount/watch.png" alt="Apple Watch Series 9" class="pic h-full w-full object-contain">
+                </figure>
+
+                <ul class="thumbs flex justify-between md:mx-auto md:w-[413px] xl:mx-0 xl:w-[75px] xl:flex-col xl:justify-start xl:gap-6">
+                        <li><button class="thumb block h-[70px] w-[57px] overflow-hidden rounded-md border border-(--act) md:h-23 md:w-[75px]"><img src="../asset/discount/watch.png" alt="Apple Watch Series 9" class="h-full w-full object-contain"></button></li>
+                        <li><button class="thumb block h-[70px] w-[57px] overflow-hidden rounded-md border border-transparent md:h-23 md:w-[75px]"><img src="../asset/products/smartwhatch.png" alt="Apple Watch Series 9" class="h-full w-full object-contain"></button></li>
+                        <li><button class="thumb block h-[70px] w-[57px] overflow-hidden rounded-md border border-transparent md:h-23 md:w-[75px]"><img src="../asset/products/whatch.png" alt="Apple Watch Series 9" class="h-full w-full object-contain"></button></li>
+                        <li><button class="thumb block h-[70px] w-[57px] overflow-hidden rounded-md border border-transparent md:h-23 md:w-[75px]"><img src="../asset/products/whatch-2.png" alt="Apple Watch Series 9" class="h-full w-full object-contain"></button></li>
+                </ul>
+            </div>
+
+            <!-- اطلاعات محصول -->
+            <div class="info">
+                <h1 class="name text-[40px] leading-[1.15] font-semibold text-(--tx)">Apple Watch Series 9</h1>
+
+                <p class="cost mt-8 flex items-baseline gap-4 xl:mt-6">
+                    <b class="now text-[32px] font-medium text-(--tx)">$399</b>
+                    <s class="old text-2xl text-(--sub)">$449</s>
+                </p>
+
+                <div class="color mt-6 flex items-center gap-3 xl:mt-6">
+                    <span class="mr-2 text-base text-(--tx) xl:text-sm">Select color :</span>
+                    <label class="dot cursor-pointer">
+                        <input type="radio" name="color" class="peer sr-only">
+                        <span class="block size-9 rounded-full ring-(--act) ring-offset-2 ring-offset-(--page) peer-checked:ring-2 xl:size-8" style="background: #2B3440"></span>
+                    </label>
+                    <label class="dot cursor-pointer">
+                        <input type="radio" name="color" class="peer sr-only" checked>
+                        <span class="block size-9 rounded-full ring-(--act) ring-offset-2 ring-offset-(--page) peer-checked:ring-2 xl:size-8" style="background: #E8DCC8"></span>
+                    </label>
+                    <label class="dot cursor-pointer">
+                        <input type="radio" name="color" class="peer sr-only">
+                        <span class="block size-9 rounded-full ring-(--act) ring-offset-2 ring-offset-(--page) peer-checked:ring-2 xl:size-8" style="background: #D9DADC"></span>
+                    </label>
+                    <label class="dot cursor-pointer">
+                        <input type="radio" name="color" class="peer sr-only">
+                        <span class="block size-9 rounded-full ring-(--act) ring-offset-2 ring-offset-(--page) peer-checked:ring-2 xl:size-8" style="background: #E50000"></span>
+                    </label>
+                    <label class="dot cursor-pointer">
+                        <input type="radio" name="color" class="peer sr-only">
+                        <span class="block size-9 rounded-full ring-(--act) ring-offset-2 ring-offset-(--page) peer-checked:ring-2 xl:size-8" style="background: #F1C9D0"></span>
+                    </label>
+                </div>
+
+                <div class="mem mt-6 grid grid-cols-4 gap-2.5 xl:mt-5 xl:flex xl:gap-5">
+                    <label class="size cursor-pointer">
+                        <input type="radio" name="mem" class="peer sr-only" disabled>
+                        <span class="flex h-12 items-center justify-center rounded-lg border border-(--sep)/30 text-sm text-(--tx) peer-checked:border-(--act) peer-disabled:cursor-default peer-disabled:border-(--sep)/15 peer-disabled:text-(--sub)/50 xl:w-[94.4px]">38 mm</span>
+                    </label>
+                    <label class="size cursor-pointer">
+                        <input type="radio" name="mem" class="peer sr-only">
+                        <span class="flex h-12 items-center justify-center rounded-lg border border-(--sep)/30 text-sm text-(--tx) peer-checked:border-(--act) peer-disabled:cursor-default peer-disabled:border-(--sep)/15 peer-disabled:text-(--sub)/50 xl:w-[94.4px]">41 mm</span>
+                    </label>
+                    <label class="size cursor-pointer">
+                        <input type="radio" name="mem" class="peer sr-only">
+                        <span class="flex h-12 items-center justify-center rounded-lg border border-(--sep)/30 text-sm text-(--tx) peer-checked:border-(--act) peer-disabled:cursor-default peer-disabled:border-(--sep)/15 peer-disabled:text-(--sub)/50 xl:w-[94.4px]">44 mm</span>
+                    </label>
+                    <label class="size cursor-pointer">
+                        <input type="radio" name="mem" class="peer sr-only" checked>
+                        <span class="flex h-12 items-center justify-center rounded-lg border border-(--sep)/30 text-sm text-(--tx) peer-checked:border-(--act) peer-disabled:cursor-default peer-disabled:border-(--sep)/15 peer-disabled:text-(--sub)/50 xl:w-[94.4px]">45 mm</span>
+                    </label>
+                </div>
+
+                <ul class="specs mt-6 grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4">
+                    <li class="flex h-16 items-center gap-2 rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white px-3">
+                        <i class="bi bi-smartwatch text-xl text-(--tx)"></i>
+                        <p class="text-sm leading-[18px] font-medium text-(--tx)"><span class="block font-normal text-(--nav)">Screen size</span>1.9"</p>
+                    </li>
+                    <li class="flex h-16 items-center gap-2 rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white px-3">
+                        <i class="bi bi-cpu text-xl text-(--tx)"></i>
+                        <p class="text-sm leading-[18px] font-medium text-(--tx)"><span class="block font-normal text-(--nav)">Chip</span>Apple S9 SiP</p>
+                    </li>
+                    <li class="flex h-16 items-center gap-2 rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white px-3">
+                        <i class="bi bi-hdd text-xl text-(--tx)"></i>
+                        <p class="text-sm leading-[18px] font-medium text-(--tx)"><span class="block font-normal text-(--nav)">Storage</span>64 GB</p>
+                    </li>
+                    <li class="flex h-16 items-center gap-2 rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white px-3">
+                        <i class="bi bi-battery-full text-xl text-(--tx)"></i>
+                        <p class="text-sm leading-[18px] font-medium text-(--tx)"><span class="block font-normal text-(--nav)">Battery life</span>18 hours</p>
+                    </li>
+                    <li class="flex h-16 items-center gap-2 rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white px-3">
+                        <i class="bi bi-droplet text-xl text-(--tx)"></i>
+                        <p class="text-sm leading-[18px] font-medium text-(--tx)"><span class="block font-normal text-(--nav)">Water resistance</span>50 m</p>
+                    </li>
+                    <li class="flex h-16 items-center gap-2 rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white px-3">
+                        <i class="bi bi-box text-xl text-(--tx)"></i>
+                        <p class="text-sm leading-[18px] font-medium text-(--tx)"><span class="block font-normal text-(--nav)">Weight</span>38.7 g</p>
+                    </li>
+                </ul>
+
+                <p class="desc mt-6 text-sm leading-6 text-(--tx)/70">The most powerful Apple Watch chip yet, a brighter Always-On Retina display and the new Double Tap gesture. Track workouts, heart rate and sleep with up to 18 hours of battery life on a single charge <a href="#" class="more text-(--tx) underline">more...</a></p>
+
+                <div class="actions mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-[260px_260px]">
+                    <button class="btn wish h-14 w-full rounded-lg border border-(--act) bg-transparent text-base font-medium text-(--tx) shadow-none">Add to Wishlist</button>
+                    <button class="btn cart h-14 w-full rounded-lg border-0 bg-(--buy) text-base font-medium text-white shadow-none">Add to Card</button>
+                </div>
+
+                <ul class="perks mt-8 grid grid-cols-3 gap-4">
+                    <li class="flex flex-col items-center gap-3 text-center xl:flex-row xl:text-left">
+                        <i class="bi bi-truck grid size-14 shrink-0 place-items-center rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white text-xl text-(--nav)"></i>
+                        <p class="text-sm leading-[18px] text-(--sub)">Free Delivery<b class="block font-medium text-(--tx)">1-2 day</b></p>
+                    </li>
+                    <li class="flex flex-col items-center gap-3 text-center xl:flex-row xl:text-left">
+                        <i class="bi bi-shop grid size-14 shrink-0 place-items-center rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white text-xl text-(--nav)"></i>
+                        <p class="text-sm leading-[18px] text-(--sub)">In Stock<b class="block font-medium text-(--tx)">Today</b></p>
+                    </li>
+                    <li class="flex flex-col items-center gap-3 text-center xl:flex-row xl:text-left">
+                        <i class="bi bi-patch-check grid size-14 shrink-0 place-items-center rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white text-xl text-(--nav)"></i>
+                        <p class="text-sm leading-[18px] text-(--sub)">Guaranteed<b class="block font-medium text-(--tx)">1 year</b></p>
+                    </li>
+                </ul>
+            </div>
+
+        </section>
+        <!-- End Item -->
+
+    </main>
+    <!-- End page -->
+
+    <!-- Start Details -->
+    <section class="detail bg-(--soft2) px-0 py-10 md:px-8 md:py-16 xl:px-40">
+        <div class="box mx-auto w-full max-w-[1120px] bg-(--page) px-4 pt-10 pb-12 md:px-10 md:pt-12">
+            <h2 class="ttl text-2xl font-medium text-(--tx)">Details</h2>
+            <p class="txt mt-4 text-sm leading-6 text-(--sub)">The display is the first thing you notice on a smartwatch, and Apple Watch Series 9 gets it right. A brighter Always-On Retina display stays readable in any light, while the S9 chip makes everything faster and smoother. The new Double Tap gesture lets you control the watch with one hand, and advanced sensors track your workouts, heart rate and sleep. Combined with a durable aluminium case, it is as practical as it is stylish.</p>
+
+            <h3 class="sub mt-7 text-xl font-medium text-(--tx)">Display</h3>
+            <ul class="rows text-sm text-(--tx) md:text-base">
+                    <li class="flex items-start justify-between gap-6 border-b border-(--sep)/20 py-4 last:border-0"><span>Screen diagonal</span><span class="text-right">1.9"</span></li>
+                    <li class="flex items-start justify-between gap-6 border-b border-(--sep)/20 py-4 last:border-0"><span>The screen resolution</span><span class="text-right">484x396</span></li>
+                    <li class="flex items-start justify-between gap-6 border-b border-(--sep)/20 py-4 last:border-0"><span>The screen brightness</span><span class="text-right">2000 nits</span></li>
+                    <li class="flex items-start justify-between gap-6 border-b border-(--sep)/20 py-4 last:border-0"><span>Screen type</span><span class="text-right">LTPO OLED</span></li>
+                    <li class="flex items-start justify-between gap-6 border-b border-(--sep)/20 py-4 last:border-0"><span>Always-On</span><span class="text-right">Yes</span></li>
+                    <li class="flex items-start justify-between gap-6 border-b border-(--sep)/20 py-4 last:border-0"><span>Additionally</span><span class="text-right leading-6">Double Tap gesture<br>Crown haptics<br>Retina display<br>ECG app<br>Blood Oxygen app</span></li>
+            </ul>
+
+            <h3 class="sub mt-9 text-xl font-medium text-(--tx)">Chip</h3>
+            <ul class="rows text-sm text-(--tx) md:text-base">
+                    <li class="flex items-start justify-between gap-6 border-b border-(--sep)/20 py-4 last:border-0"><span>Chip</span><span class="text-right">Apple S9 SiP</span></li>
+                    <li class="flex items-start justify-between gap-6 border-b border-(--sep)/20 py-4 last:border-0"><span>Storage</span><span class="text-right">64 GB</span></li>
+            </ul>
+
+            <button class="btn more mx-auto mt-6 flex h-12 w-52 rounded-lg border border-(--sep)/40 bg-transparent text-sm font-normal text-(--tx) shadow-none">View More <i class="bi bi-chevron-down"></i></button>
+        </div>
+    </section>
+    <!-- End Details -->
+
+   
+
+
+
+     <!-- Start Reviews -->
+    <section class="reviews mx-auto w-full max-w-360 px-4 pt-16 pb-18 md:px-8 md:pt-20 xl:px-40">
+        <h2 class="ttl text-2xl font-medium text-(--tx)">Reviews</h2>
+
+        <div class="rate mt-8 flex flex-col gap-6 md:mt-12 md:flex-row md:items-center md:gap-15">
+            <div class="score flex h-40 w-full flex-wrap content-center items-center justify-center gap-x-4 rounded-3xl bg-(--card) px-4 md:h-48 md:w-[184px] md:shrink-0 md:flex-col md:flex-nowrap md:justify-center md:gap-2 md:px-0">
+                <b class="num text-5xl leading-none font-medium text-(--tx)">4.8</b>
+                <p class="stars order-2 flex gap-0.5 text-lg text-[#FFB648] md:order-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></p>
+                <small class="all order-3 text-sm text-(--sub) max-md:mt-2 max-md:w-full max-md:text-center md:order-2">of 125 reviews</small>
+            </div>
+
+            <ul class="bars grid flex-1 md:h-48 md:grid-rows-5">
+                <li class="grid h-11 grid-cols-[120px_1fr_36px] items-center gap-3 text-base text-(--tx) md:h-[38px] md:grid-cols-[132px_1fr_40px] md:gap-4">
+                    <span>Excellent</span>
+                    <span class="block h-1.5 rounded-full bg-(--sep)/20"><i class="block h-full rounded-full bg-[#FFB648] w-[95%]"></i></span>
+                    <span class="text-right text-(--sub)">100</span>
+                </li>
+                <li class="grid h-11 grid-cols-[120px_1fr_36px] items-center gap-3 text-base text-(--tx) md:h-[38px] md:grid-cols-[132px_1fr_40px] md:gap-4">
+                    <span>Good</span>
+                    <span class="block h-1.5 rounded-full bg-(--sep)/20"><i class="block h-full rounded-full bg-[#FFB648] w-[59%]"></i></span>
+                    <span class="text-right text-(--sub)">11</span>
+                </li>
+                <li class="grid h-11 grid-cols-[120px_1fr_36px] items-center gap-3 text-base text-(--tx) md:h-[38px] md:grid-cols-[132px_1fr_40px] md:gap-4">
+                    <span>Average</span>
+                    <span class="block h-1.5 rounded-full bg-(--sep)/20"><i class="block h-full rounded-full bg-[#FFB648] w-[50%]"></i></span>
+                    <span class="text-right text-(--sub)">3</span>
+                </li>
+                <li class="grid h-11 grid-cols-[120px_1fr_36px] items-center gap-3 text-base text-(--tx) md:h-[38px] md:grid-cols-[132px_1fr_40px] md:gap-4">
+                    <span>Below Average</span>
+                    <span class="block h-1.5 rounded-full bg-(--sep)/20"><i class="block h-full rounded-full bg-[#FFB648] w-[52%]"></i></span>
+                    <span class="text-right text-(--sub)">8</span>
+                </li>
+                <li class="grid h-11 grid-cols-[120px_1fr_36px] items-center gap-3 text-base text-(--tx) md:h-[38px] md:grid-cols-[132px_1fr_40px] md:gap-4">
+                    <span>Poor</span>
+                    <span class="block h-1.5 rounded-full bg-(--sep)/20"><i class="block h-full rounded-full bg-[#FFB648] w-[50%]"></i></span>
+                    <span class="text-right text-(--sub)">1</span>
+                </li>
+            </ul>
+        </div>
+
+        <input type="text" placeholder="Leave Comment" class="leave mt-8 h-16 w-full rounded-lg border border-(--sep)/25 bg-transparent px-4 text-xs text-(--tx) outline-none placeholder:text-(--sub) md:mt-12">
+
+        <!-- نظرها -->
+        <ul class="posts mt-8 grid gap-6">
+            <li class="post relative grid grid-cols-[56px_1fr] gap-x-4 rounded-lg bg-(--soft2) py-6 pr-4 pl-4 md:pr-7 md:min-h-52">
+                <figure class="ava size-14 overflow-hidden rounded-full bg-(--item)"><img src="../asset/review/User-3.png" alt=""></figure>
+                <div class="body min-w-0">
+                    <h3 class="name text-base leading-6 font-semibold text-(--tx)">Grace Carey</h3>
+                    <p class="stars mt-2 flex gap-0.5 text-lg leading-5 text-[#FFB648]"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></p>
+                    <p class="txt mt-4 text-sm leading-6 text-(--tx)/70 md:text-xs md:leading-[18px]">I was a bit nervous about spending this much on headphones, but I couldn't be happier with my purchase! The noise cancellation is incredible on flights and the sound quality is far beyond what I expected. Super comfortable even after hours of listening. Highly recommend!!!🖤</p>
+                </div>
+                <time class="date absolute top-6 right-4 text-xs text-(--nav) md:right-7">24 January,2023</time>
+            </li>
+            <li class="post relative grid grid-cols-[56px_1fr] gap-x-4 rounded-lg bg-(--soft2) py-6 pr-4 pl-4 md:pr-7 md:min-h-40">
+                <figure class="ava size-14 overflow-hidden rounded-full bg-(--item)"><img src="../asset/review/User-1.png" alt=""></figure>
+                <div class="body min-w-0">
+                    <h3 class="name text-base leading-6 font-semibold text-(--tx)">Ronald Richards</h3>
+                    <p class="stars mt-2 flex gap-0.5 text-lg leading-5 text-[#FFB648]"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></p>
+                    <p class="txt mt-4 text-sm leading-6 text-(--tx)/70 md:text-xs md:leading-[18px]">These headphones are durable and the battery easily lasts the whole week. Spatial audio makes movies feel like a cinema. If you want headphones that will last, grab a pair of AirPods Max.</p>
+                </div>
+                <time class="date absolute top-6 right-4 text-xs text-(--nav) md:right-7">24 January,2023</time>
+            </li>
+            <li class="post relative grid grid-cols-[56px_1fr] gap-x-4 rounded-lg bg-(--soft2) py-6 pr-4 pl-4 md:pr-7 md:min-h-64">
+                <!-- عکس کاربر: توی figure یه img بذار -->
+                <figure class="ava size-14 overflow-hidden rounded-full bg-(--item)"><img src="../asset/review/User-2.png" alt=""></figure>
+                <div class="body min-w-0">
+                    <h3 class="name text-base leading-6 font-semibold text-(--tx)">Darcy King</h3>
+                    <p class="stars mt-2 flex gap-0.5 text-lg leading-5 text-[#FFB648]"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></p>
+                    <p class="txt mt-4 text-sm leading-6 text-(--tx)/70 md:text-xs md:leading-[18px]">I might be the only one to say this but the case is a little funky. Hoping Apple changes it in a future update: otherwise, love these headphones! Came in great condition</p>
+                    <div class="pics mt-4 flex gap-2">
+                        <figure class="h-[89px] w-[118px] overflow-hidden rounded-lg bg-(--item)"><img src="../asset/review/Review--use3.png" alt=""></figure>
+                        <figure class="h-[89px] w-[118px] overflow-hidden rounded-lg bg-(--item)"><img src="../asset/review/Review-use3.png" alt=""></figure>
+                    </div>
+                </div>
+                <time class="date absolute top-6 right-4 text-xs text-(--nav) md:right-7">24 January,2023</time>
+            </li>
+            <li class="post relative grid grid-cols-[56px_1fr] gap-x-4 rounded-lg bg-(--soft2) py-6 pr-4 pl-4 md:pr-7  h-40 overflow-hidden [mask-image:linear-gradient(to_bottom,black_30%,transparent)]">
+                <figure class="ava size-14 overflow-hidden rounded-full bg-(--item)"><img src="../asset/review/User-4.png" alt=""></figure>
+                <div class="body min-w-0">
+                    <h3 class="name text-base leading-6 font-semibold text-(--tx)">John Malcolm</h3>
+                    <p class="stars mt-2 flex gap-0.5 text-lg leading-5 text-[#FFB648]"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></p>
+                    <p class="txt mt-4 text-sm leading-6 text-(--tx)/70 md:text-xs md:leading-[18px]">It is already difficult to surprise with a new pair of headphones, but these are special. Especially the transparency mode. Here you pay not only for the sound, but also for the build quality of the whole product.</p>
+                </div>
+                <time class="date absolute top-6 right-4 text-xs text-(--nav) md:right-7">24 January,2023</time>
+            </li>
+        </ul>
+
+        <button class="btn moreRev relative z-10 mx-auto -mt-8 flex h-12 w-52 rounded-lg border border-(--sep)/40 bg-(--page) text-sm font-normal text-(--tx) shadow-none">View More <i class="bi bi-chevron-down"></i></button>
+    </section>
+    <!-- End Reviews -->
+
+
+     <!-- Start Related -->
+    <section class="related mx-auto w-full max-w-360 px-4 pt-4 pb-16 md:px-8 lg:pb-20 xl:px-40">
+        <h2 class="ttl mb-8 text-2xl font-medium text-(--tx)">Related Products</h2>
+
+        <div class="items grid grid-cols-2 gap-4 lg:grid-cols-4">
+           
+        </div>
+    </section>
+    <!-- End Related -->
+
+    <!-- Start Footer -->
+
+    <footer
+        class="foot bg-(--foot) px-4 py-[51px] text-white md:px-8 xl:px-[max(160px,calc(50%-560px))] xl:py-[102px]">
+
+        <div
+            class="cols grid grid-cols-1 justify-items-center gap-8 text-center md:grid-cols-3 md:justify-items-start md:text-left xl:grid-cols-[497px_329px_1fr] xl:gap-0">
+            <section class="about flex flex-col items-center md:items-start">
+                <a href="#" class="logo block h-8 w-24">
+                    <img src="../asset/featur/Logooooo.png" alt="">
+                </a>
+                <p class="txt mt-5 max-w-96 text-sm leading-6 md:mt-2.5">We are a residential interior design firm
+                    located in
+                    Portland. Our boutique-studio offers more than</p>
+            </section>
+
+            <nav class="srv">
+                <h3 class="ttl text-base leading-6 font-semibold">Services</h3>
+                <ul class="mt-1 text-sm leading-[34px] xl:leading-8">
+                    <li><a href="#">Bonus program</a></li>
+                    <li><a href="#">Gift cards</a></li>
+                    <li><a href="#">Credit and payment</a></li>
+                    <li><a href="#">Service contracts</a></li>
+                    <li><a href="#">Non-cash account</a></li>
+                    <li><a href="#">Payment</a></li>
+                </ul>
+            </nav>
+
+            <nav class="help">
+                <h3 class="ttl text-base leading-6 font-semibold">Assistance to the buyer</h3>
+                <ul class="mt-1 text-sm leading-[34px] xl:leading-8">
+                    <li><a href="#">Find an order</a></li>
+                    <li><a href="#">Terms of delivery</a></li>
+                    <li><a href="#">Exchange and return of goods</a></li>
+                    <li><a href="#">Guarantee</a></li>
+                    <li><a href="#">Frequently asked questions</a></li>
+                    <li><a href="#">Terms of use of the site</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <nav class="social mt-8 flex justify-center gap-7 text-2xl md:justify-start xl:mt-6 xl:gap-[34px] xl:text-lg">
+            <a href="#" class="tw"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="fb"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="tt"><i class="bi bi-tiktok"></i></a>
+            <a href="#" class="ig"><i class="bi bi-instagram"></i></a>
+        </nav>
+
+    </footer>
+
+
+    <!-- End Footer -->
+    <script src="./main.js"></script>
+
     
 </body>
 </html>
