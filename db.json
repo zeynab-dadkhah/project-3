@@ -382,5 +382,61 @@
         "price": "$835",
         "image": "../asset/products/xiaomi-9.png"
     }
+],
+"headphoneProducts": [
+    {
+        "brand": "Apple",
+        "title": "Apple AirPods Max Silver",
+        "price": "$549",
+        "image": "../asset/discount/headphone.png"
+    },
+    {
+        "brand": "Apple",
+        "title": "Apple AirPods Pro 2nd generation",
+        "price": "$249",
+        "image": "../asset/products/airpod-2.png"
+    },
+    {
+        "brand": "Sony",
+        "title": "Sony WH-1000XM5 Wireless Black",
+        "price": "$399",
+        "image": "../asset/products/headphones.png"
+    },
+    {
+        "brand": "Samsung",
+        "title": "Samsung Galaxy Buds FE Graphite",
+        "price": "$99.99",
+        "image": "../asset/products/galaxy-airpod.png"
+    },
+    {
+        "brand": "Bose",
+        "title": "Bose QuietComfort 45 White",
+        "price": "$329",
+        "image": "../asset/discount/headphone.png"
+    },
+    {
+        "brand": "JBL",
+        "title": "JBL Tune 760NC Wireless Blue",
+        "price": "$129",
+        "image": "../asset/products/headphones.png"
+    },
+    {
+        "brand": "Sennheiser",
+        "title": "Sennheiser Momentum 4 Wireless Black",
+        "price": "$349",
+        "image": "../asset/products/headphones.png"
+    },
+    {
+        "brand": "Apple",
+        "title": "Apple AirPods Max Space Gray",
+        "price": "$549",
+        "image": "../asset/discount/headphone.png"
+    },
+    {
+        "brand": "Beats",
+        "title": "Beats Studio Pro Wireless Navy",
+        "price": "$349",
+        "image": "../asset/products/airpod-2.png"
+    }
 ]
 }

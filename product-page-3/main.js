@@ -44,3 +44,49 @@ let fetchData = async () => {
 
 fetchData();
 
+
+let fetchProducts = async () => {
+    let res = await fetch("http://localhost:3000/headphoneProducts");
+    let data = await res.json();
+
+    let cards = document.querySelector(".cards");
+
+    cards.innerHTML = "";
+
+    data.forEach((elem) => {
+        cards.innerHTML += `
+            <div class="card ${elem.brand.toLowerCase()} relative w-full bg-(--card) pb-7 shadow-none [&.hide]:hidden">
+
+                <label class="like absolute top-7 right-3.5 cursor-pointer text-2xl md:right-6 md:text-xl">
+                    <input type="checkbox" class="peer hidden">
+                    <i class="bi bi-heart text-(--sub) peer-checked:hidden"></i>
+                    <i class="bi bi-heart-fill hidden text-red-500 peer-checked:block"></i>
+                </label>
+
+                <figure class="mx-auto mt-16 mb-5 h-26 w-26 md:h-40 md:w-40">
+                    <img src="${elem.image}" alt="${elem.title}" class="pic h-full w-full object-contain">
+                </figure>
+
+                <div class="card-body items-center gap-0 p-0">
+                    <h2 class="name line-clamp-2 h-12 w-full px-3.5 text-center text-base leading-6 text-(--tx) xl:px-0">
+                        ${elem.title}
+                    </h2>
+
+                    <p class="price mt-3 h-8 text-2xl font-medium text-(--tx)">
+                        ${elem.price}
+                    </p>
+
+                    <div class="card-actions mt-[19px] w-full justify-center">
+                        <button class="btn buy h-12 w-[85%] rounded-lg border-0 bg-(--buy) text-sm font-medium text-white shadow-none md:w-45.75">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        `;
+    });
+};
+
+fetchProducts();
+
