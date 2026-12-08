@@ -168,5 +168,271 @@
     <!-- End Categories -->
 
 
+
+     <!-- Start page -->
+    <main class="page mx-auto w-full max-w-360 px-4 pb-20 md:px-8 xl:px-40">
+
+        <!-- مسیر صفحه (توی موبایل نیست) -->
+        <nav class="crumb hidden items-center gap-3 py-6 text-sm text-(--sub) md:flex">
+            <a href="../home/index.html" class="hover:text-(--tx)">Home</a>
+            <i class="bi bi-chevron-right text-xs"></i>
+            <a href="#" class="hover:text-(--tx)">Catalog</a>
+            <i class="bi bi-chevron-right text-xs"></i>
+            <a href="../headphones/index.html" class="hover:text-(--tx)">Headphones</a>
+            <i class="bi bi-chevron-right text-xs"></i>
+            <a href="#" class="hover:text-(--tx)">Apple</a>
+            <i class="bi bi-chevron-right text-xs"></i>
+            <span class="text-(--tx)">AirPods Max</span>
+        </nav>
+
+        <!-- Start Item -->
+        <section class="item mt-11 grid grid-cols-1 gap-y-12 md:mt-6 xl:grid-cols-[536px_1fr] xl:items-center xl:gap-x-12">
+
+            <div class="gal flex flex-col gap-8 xl:flex-row-reverse xl:items-start xl:gap-12">
+                <figure class="big mx-auto h-[350px] w-[280px] shrink-0 md:h-[516px] md:w-[413px]">
+                    <img src="../asset/discount/headphone.png" alt="Apple AirPods Max" class="pic h-full w-full object-contain">
+                </figure>
+
+                <ul class="thumbs flex justify-between md:mx-auto md:w-[413px] xl:mx-0 xl:w-[75px] xl:flex-col xl:justify-start xl:gap-6">
+                        <li><button class="thumb block h-[70px] w-[57px] overflow-hidden rounded-md border border-(--act) md:h-23 md:w-[75px]"><img src="../asset/discount/headphone.png" alt="Apple AirPods Max" class="h-full w-full object-contain"></button></li>
+                        <li><button class="thumb block h-[70px] w-[57px] overflow-hidden rounded-md border border-transparent md:h-23 md:w-[75px]"><img src="../asset/products/headphones.png" alt="Apple AirPods Max" class="h-full w-full object-contain"></button></li>
+                        <li><button class="thumb block h-[70px] w-[57px] overflow-hidden rounded-md border border-transparent md:h-23 md:w-[75px]"><img src="../asset/products/galaxy-airpod.png" alt="Apple AirPods Max" class="h-full w-full object-contain"></button></li>
+                        <li><button class="thumb block h-[70px] w-[57px] overflow-hidden rounded-md border border-transparent md:h-23 md:w-[75px]"><img src="../asset/products/airpod-2.png" alt="Apple AirPods Max" class="h-full w-full object-contain"></button></li>
+                </ul>
+            </div>
+
+            <!-- اطلاعات محصول -->
+            <div class="info">
+                <h1 class="name text-[40px] leading-[1.15] font-semibold text-(--tx)">Apple AirPods Max</h1>
+
+                <p class="cost mt-8 flex items-baseline gap-4 xl:mt-6">
+                    <b class="now text-[32px] font-medium text-(--tx)">$549</b>
+                    <s class="old text-2xl text-(--sub)">$629</s>
+                </p>
+
+                <div class="color mt-6 flex items-center gap-3 xl:mt-6">
+                    <span class="mr-2 text-base text-(--tx) xl:text-sm">Select color :</span>
+                    <label class="dot cursor-pointer">
+                        <input type="radio" name="color" class="peer sr-only" checked>
+                        <span class="block size-9 rounded-full ring-(--act) ring-offset-2 ring-offset-(--page) peer-checked:ring-2 xl:size-8" style="background: #E3E4E6"></span>
+                    </label>
+                    <label class="dot cursor-pointer">
+                        <input type="radio" name="color" class="peer sr-only">
+                        <span class="block size-9 rounded-full ring-(--act) ring-offset-2 ring-offset-(--page) peer-checked:ring-2 xl:size-8" style="background: #5C5C61"></span>
+                    </label>
+                    <label class="dot cursor-pointer">
+                        <input type="radio" name="color" class="peer sr-only">
+                        <span class="block size-9 rounded-full ring-(--act) ring-offset-2 ring-offset-(--page) peer-checked:ring-2 xl:size-8" style="background: #A9C6E0"></span>
+                    </label>
+                    <label class="dot cursor-pointer">
+                        <input type="radio" name="color" class="peer sr-only">
+                        <span class="block size-9 rounded-full ring-(--act) ring-offset-2 ring-offset-(--page) peer-checked:ring-2 xl:size-8" style="background: #B5D6C0"></span>
+                    </label>
+                    <label class="dot cursor-pointer">
+                        <input type="radio" name="color" class="peer sr-only">
+                        <span class="block size-9 rounded-full ring-(--act) ring-offset-2 ring-offset-(--page) peer-checked:ring-2 xl:size-8" style="background: #F1C9D0"></span>
+                    </label>
+                </div>
+
+                <div class="mem mt-6 grid grid-cols-4 gap-2.5 xl:mt-5 xl:flex xl:gap-5">
+                    <label class="size cursor-pointer">
+                        <input type="radio" name="mem" class="peer sr-only" disabled>
+                        <span class="flex h-12 items-center justify-center rounded-lg border border-(--sep)/30 text-sm text-(--tx) peer-checked:border-(--act) peer-disabled:cursor-default peer-disabled:border-(--sep)/15 peer-disabled:text-(--sub)/50 xl:w-[94.4px]">6 mo</span>
+                    </label>
+                    <label class="size cursor-pointer">
+                        <input type="radio" name="mem" class="peer sr-only">
+                        <span class="flex h-12 items-center justify-center rounded-lg border border-(--sep)/30 text-sm text-(--tx) peer-checked:border-(--act) peer-disabled:cursor-default peer-disabled:border-(--sep)/15 peer-disabled:text-(--sub)/50 xl:w-[94.4px]">1 year</span>
+                    </label>
+                    <label class="size cursor-pointer">
+                        <input type="radio" name="mem" class="peer sr-only">
+                        <span class="flex h-12 items-center justify-center rounded-lg border border-(--sep)/30 text-sm text-(--tx) peer-checked:border-(--act) peer-disabled:cursor-default peer-disabled:border-(--sep)/15 peer-disabled:text-(--sub)/50 xl:w-[94.4px]">2 years</span>
+                    </label>
+                    <label class="size cursor-pointer">
+                        <input type="radio" name="mem" class="peer sr-only" checked>
+                        <span class="flex h-12 items-center justify-center rounded-lg border border-(--sep)/30 text-sm text-(--tx) peer-checked:border-(--act) peer-disabled:cursor-default peer-disabled:border-(--sep)/15 peer-disabled:text-(--sub)/50 xl:w-[94.4px]">3 years</span>
+                    </label>
+                </div>
+
+                <ul class="specs mt-6 grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4">
+                    <li class="flex h-16 items-center gap-2 rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white px-3">
+                        <i class="bi bi-speaker text-xl text-(--tx)"></i>
+                        <p class="text-sm leading-[18px] font-medium text-(--tx)"><span class="block font-normal text-(--nav)">Driver</span>Dynamic 40 mm</p>
+                    </li>
+                    <li class="flex h-16 items-center gap-2 rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white px-3">
+                        <i class="bi bi-cpu text-xl text-(--tx)"></i>
+                        <p class="text-sm leading-[18px] font-medium text-(--tx)"><span class="block font-normal text-(--nav)">Chip</span>Apple H1</p>
+                    </li>
+                    <li class="flex h-16 items-center gap-2 rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white px-3">
+                        <i class="bi bi-soundwave text-xl text-(--tx)"></i>
+                        <p class="text-sm leading-[18px] font-medium text-(--tx)"><span class="block font-normal text-(--nav)">Noise cancelling</span>Active (ANC)</p>
+                    </li>
+                    <li class="flex h-16 items-center gap-2 rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white px-3">
+                        <i class="bi bi-battery-full text-xl text-(--tx)"></i>
+                        <p class="text-sm leading-[18px] font-medium text-(--tx)"><span class="block font-normal text-(--nav)">Battery life</span>20 hours</p>
+                    </li>
+                    <li class="flex h-16 items-center gap-2 rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white px-3">
+                        <i class="bi bi-bluetooth text-xl text-(--tx)"></i>
+                        <p class="text-sm leading-[18px] font-medium text-(--tx)"><span class="block font-normal text-(--nav)">Connectivity</span>Bluetooth 5.0</p>
+                    </li>
+                    <li class="flex h-16 items-center gap-2 rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white px-3">
+                        <i class="bi bi-box text-xl text-(--tx)"></i>
+                        <p class="text-sm leading-[18px] font-medium text-(--tx)"><span class="block font-normal text-(--nav)">Weight</span>384.8 g</p>
+                    </li>
+                </ul>
+
+                <p class="desc mt-6 text-sm leading-6 text-(--tx)/70">Immersive high-fidelity audio with Active Noise Cancellation and Transparency mode. Up to 20 hours of listening on a single charge, plus Spatial audio with dynamic head tracking for a sound that surrounds you <a href="#" class="more text-(--tx) underline">more...</a></p>
+
+                <div class="actions mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-[260px_260px]">
+                    <button class="btn wish h-14 w-full rounded-lg border border-(--act) bg-transparent text-base font-medium text-(--tx) shadow-none">Add to Wishlist</button>
+                    <button class="btn cart h-14 w-full rounded-lg border-0 bg-(--buy) text-base font-medium text-white shadow-none">Add to Card</button>
+                </div>
+
+                <ul class="perks mt-8 grid grid-cols-3 gap-4">
+                    <li class="flex flex-col items-center gap-3 text-center xl:flex-row xl:text-left">
+                        <i class="bi bi-truck grid size-14 shrink-0 place-items-center rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white text-xl text-(--nav)"></i>
+                        <p class="text-sm leading-[18px] text-(--sub)">Free Delivery<b class="block font-medium text-(--tx)">1-2 day</b></p>
+                    </li>
+                    <li class="flex flex-col items-center gap-3 text-center xl:flex-row xl:text-left">
+                        <i class="bi bi-shop grid size-14 shrink-0 place-items-center rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white text-xl text-(--nav)"></i>
+                        <p class="text-sm leading-[18px] text-(--sub)">In Stock<b class="block font-medium text-(--tx)">Today</b></p>
+                    </li>
+                    <li class="flex flex-col items-center gap-3 text-center xl:flex-row xl:text-left">
+                        <i class="bi bi-patch-check grid size-14 shrink-0 place-items-center rounded-lg bg-[#F4F4F4] in-[.blue]:bg-white in-[.green]:bg-white text-xl text-(--nav)"></i>
+                        <p class="text-sm leading-[18px] text-(--sub)">Guaranteed<b class="block font-medium text-(--tx)">1 year</b></p>
+                    </li>
+                </ul>
+            </div>
+
+        </section>
+        <!-- End Item -->
+
+    </main>
+    <!-- End page -->
+
+    <!-- Start Details -->
+    <section class="detail bg-(--soft2) px-0 py-10 md:px-8 md:py-16 xl:px-40">
+        <div class="box mx-auto w-full max-w-[1120px] bg-(--page) px-4 pt-10 pb-12 md:px-10 md:pt-12">
+            <h2 class="ttl text-2xl font-medium text-(--tx)">Details</h2>
+            <p class="txt mt-4 text-sm leading-6 text-(--sub)">Over-ear headphones are judged first of all by their sound, and AirPods Max do not disappoint. A custom-built 40 mm dynamic driver delivers rich, deep bass, accurate mids and crisp, clean highs, while Active Noise Cancellation blocks out the world around you. Transparency mode lets you hear it again when you need to, and Spatial audio with dynamic head tracking brings movies and music to life. Combined with a breathable knit-mesh canopy and stainless steel frame, they are as comfortable as they are durable.</p>
+
+            <h3 class="sub mt-7 text-xl font-medium text-(--tx)">Sound</h3>
+            <ul class="rows text-sm text-(--tx) md:text-base">
+                    <li class="flex items-start justify-between gap-6 border-b border-(--sep)/20 py-4 last:border-0"><span>Driver</span><span class="text-right">Dynamic 40 mm</span></li>
+                    <li class="flex items-start justify-between gap-6 border-b border-(--sep)/20 py-4 last:border-0"><span>Frequency response</span><span class="text-right">20 Hz - 20 kHz</span></li>
+                    <li class="flex items-start justify-between gap-6 border-b border-(--sep)/20 py-4 last:border-0"><span>Impedance</span><span class="text-right">68 Ω</span></li>
+                    <li class="flex items-start justify-between gap-6 border-b border-(--sep)/20 py-4 last:border-0"><span>Noise cancelling</span><span class="text-right">Active (ANC)</span></li>
+                    <li class="flex items-start justify-between gap-6 border-b border-(--sep)/20 py-4 last:border-0"><span>Microphones</span><span class="text-right">9</span></li>
+                    <li class="flex items-start justify-between gap-6 border-b border-(--sep)/20 py-4 last:border-0"><span>Additionally</span><span class="text-right leading-6">Spatial audio<br>Transparency mode<br>Adaptive EQ<br>Digital Crown<br>Smart Case</span></li>
+            </ul>
+
+            <h3 class="sub mt-9 text-xl font-medium text-(--tx)">Chip</h3>
+            <ul class="rows text-sm text-(--tx) md:text-base">
+                    <li class="flex items-start justify-between gap-6 border-b border-(--sep)/20 py-4 last:border-0"><span>Chip</span><span class="text-right">Apple H1</span></li>
+                    <li class="flex items-start justify-between gap-6 border-b border-(--sep)/20 py-4 last:border-0"><span>Bluetooth</span><span class="text-right">5.0</span></li>
+            </ul>
+
+            <button class="btn more mx-auto mt-6 flex h-12 w-52 rounded-lg border border-(--sep)/40 bg-transparent text-sm font-normal text-(--tx) shadow-none">View More <i class="bi bi-chevron-down"></i></button>
+        </div>
+    </section>
+    <!-- End Details -->
+
+    <!-- Start Reviews -->
+    <section class="reviews mx-auto w-full max-w-360 px-4 pt-16 pb-18 md:px-8 md:pt-20 xl:px-40">
+        <h2 class="ttl text-2xl font-medium text-(--tx)">Reviews</h2>
+
+        <div class="rate mt-8 flex flex-col gap-6 md:mt-12 md:flex-row md:items-center md:gap-15">
+            <div class="score flex h-40 w-full flex-wrap content-center items-center justify-center gap-x-4 rounded-3xl bg-(--card) px-4 md:h-48 md:w-[184px] md:shrink-0 md:flex-col md:flex-nowrap md:justify-center md:gap-2 md:px-0">
+                <b class="num text-5xl leading-none font-medium text-(--tx)">4.8</b>
+                <p class="stars order-2 flex gap-0.5 text-lg text-[#FFB648] md:order-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></p>
+                <small class="all order-3 text-sm text-(--sub) max-md:mt-2 max-md:w-full max-md:text-center md:order-2">of 125 reviews</small>
+            </div>
+
+            <ul class="bars grid flex-1 md:h-48 md:grid-rows-5">
+                <li class="grid h-11 grid-cols-[120px_1fr_36px] items-center gap-3 text-base text-(--tx) md:h-[38px] md:grid-cols-[132px_1fr_40px] md:gap-4">
+                    <span>Excellent</span>
+                    <span class="block h-1.5 rounded-full bg-(--sep)/20"><i class="block h-full rounded-full bg-[#FFB648] w-[95%]"></i></span>
+                    <span class="text-right text-(--sub)">100</span>
+                </li>
+                <li class="grid h-11 grid-cols-[120px_1fr_36px] items-center gap-3 text-base text-(--tx) md:h-[38px] md:grid-cols-[132px_1fr_40px] md:gap-4">
+                    <span>Good</span>
+                    <span class="block h-1.5 rounded-full bg-(--sep)/20"><i class="block h-full rounded-full bg-[#FFB648] w-[59%]"></i></span>
+                    <span class="text-right text-(--sub)">11</span>
+                </li>
+                <li class="grid h-11 grid-cols-[120px_1fr_36px] items-center gap-3 text-base text-(--tx) md:h-[38px] md:grid-cols-[132px_1fr_40px] md:gap-4">
+                    <span>Average</span>
+                    <span class="block h-1.5 rounded-full bg-(--sep)/20"><i class="block h-full rounded-full bg-[#FFB648] w-[50%]"></i></span>
+                    <span class="text-right text-(--sub)">3</span>
+                </li>
+                <li class="grid h-11 grid-cols-[120px_1fr_36px] items-center gap-3 text-base text-(--tx) md:h-[38px] md:grid-cols-[132px_1fr_40px] md:gap-4">
+                    <span>Below Average</span>
+                    <span class="block h-1.5 rounded-full bg-(--sep)/20"><i class="block h-full rounded-full bg-[#FFB648] w-[52%]"></i></span>
+                    <span class="text-right text-(--sub)">8</span>
+                </li>
+                <li class="grid h-11 grid-cols-[120px_1fr_36px] items-center gap-3 text-base text-(--tx) md:h-[38px] md:grid-cols-[132px_1fr_40px] md:gap-4">
+                    <span>Poor</span>
+                    <span class="block h-1.5 rounded-full bg-(--sep)/20"><i class="block h-full rounded-full bg-[#FFB648] w-[50%]"></i></span>
+                    <span class="text-right text-(--sub)">1</span>
+                </li>
+            </ul>
+        </div>
+
+        <input type="text" placeholder="Leave Comment" class="leave mt-8 h-16 w-full rounded-lg border border-(--sep)/25 bg-transparent px-4 text-xs text-(--tx) outline-none placeholder:text-(--sub) md:mt-12">
+
+        <!-- نظرها -->
+        <ul class="posts mt-8 grid gap-6">
+            <li class="post relative grid grid-cols-[56px_1fr] gap-x-4 rounded-lg bg-(--soft2) py-6 pr-4 pl-4 md:pr-7 md:min-h-52">
+                <!-- عکس کاربر: توی figure یه img بذار -->
+                <figure class="ava size-14 overflow-hidden rounded-full bg-(--item)"></figure>
+                <div class="body min-w-0">
+                    <h3 class="name text-base leading-6 font-semibold text-(--tx)">Grace Carey</h3>
+                    <p class="stars mt-2 flex gap-0.5 text-lg leading-5 text-[#FFB648]"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></p>
+                    <p class="txt mt-4 text-sm leading-6 text-(--tx)/70 md:text-xs md:leading-[18px]">I was a bit nervous about spending this much on headphones, but I couldn't be happier with my purchase! The noise cancellation is incredible on flights and the sound quality is far beyond what I expected. Super comfortable even after hours of listening. Highly recommend!!!🖤</p>
+                </div>
+                <time class="date absolute top-6 right-4 text-xs text-(--nav) md:right-7">24 January,2023</time>
+            </li>
+            <li class="post relative grid grid-cols-[56px_1fr] gap-x-4 rounded-lg bg-(--soft2) py-6 pr-4 pl-4 md:pr-7 md:min-h-40">
+                <!-- عکس کاربر: توی figure یه img بذار -->
+                <figure class="ava size-14 overflow-hidden rounded-full bg-(--item)"></figure>
+                <div class="body min-w-0">
+                    <h3 class="name text-base leading-6 font-semibold text-(--tx)">Ronald Richards</h3>
+                    <p class="stars mt-2 flex gap-0.5 text-lg leading-5 text-[#FFB648]"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></p>
+                    <p class="txt mt-4 text-sm leading-6 text-(--tx)/70 md:text-xs md:leading-[18px]">These headphones are durable and the battery easily lasts the whole week. Spatial audio makes movies feel like a cinema. If you want headphones that will last, grab a pair of AirPods Max.</p>
+                </div>
+                <time class="date absolute top-6 right-4 text-xs text-(--nav) md:right-7">24 January,2023</time>
+            </li>
+            <li class="post relative grid grid-cols-[56px_1fr] gap-x-4 rounded-lg bg-(--soft2) py-6 pr-4 pl-4 md:pr-7 md:min-h-64">
+                <!-- عکس کاربر: توی figure یه img بذار -->
+                <figure class="ava size-14 overflow-hidden rounded-full bg-(--item)"></figure>
+                <div class="body min-w-0">
+                    <h3 class="name text-base leading-6 font-semibold text-(--tx)">Darcy King</h3>
+                    <p class="stars mt-2 flex gap-0.5 text-lg leading-5 text-[#FFB648]"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></p>
+                    <p class="txt mt-4 text-sm leading-6 text-(--tx)/70 md:text-xs md:leading-[18px]">I might be the only one to say this but the case is a little funky. Hoping Apple changes it in a future update: otherwise, love these headphones! Came in great condition</p>
+                    <!-- عکس‌های نظر: داخل هر figure یه img بذار -->
+                    <div class="pics mt-4 flex gap-2">
+                        <figure class="h-[89px] w-[118px] overflow-hidden rounded-lg bg-(--item)"></figure>
+                        <figure class="h-[89px] w-[118px] overflow-hidden rounded-lg bg-(--item)"></figure>
+                    </div>
+                </div>
+                <time class="date absolute top-6 right-4 text-xs text-(--nav) md:right-7">24 January,2023</time>
+            </li>
+            <li class="post relative grid grid-cols-[56px_1fr] gap-x-4 rounded-lg bg-(--soft2) py-6 pr-4 pl-4 md:pr-7  h-40 overflow-hidden [mask-image:linear-gradient(to_bottom,black_30%,transparent)]">
+                <!-- عکس کاربر: توی figure یه img بذار -->
+                <figure class="ava size-14 overflow-hidden rounded-full bg-(--item)"></figure>
+                <div class="body min-w-0">
+                    <h3 class="name text-base leading-6 font-semibold text-(--tx)">John Malcolm</h3>
+                    <p class="stars mt-2 flex gap-0.5 text-lg leading-5 text-[#FFB648]"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></p>
+                    <p class="txt mt-4 text-sm leading-6 text-(--tx)/70 md:text-xs md:leading-[18px]">It is already difficult to surprise with a new pair of headphones, but these are special. Especially the transparency mode. Here you pay not only for the sound, but also for the build quality of the whole product.</p>
+                </div>
+                <time class="date absolute top-6 right-4 text-xs text-(--nav) md:right-7">24 January,2023</time>
+            </li>
+        </ul>
+
+        <button class="btn moreRev relative z-10 mx-auto -mt-8 flex h-12 w-52 rounded-lg border border-(--sep)/40 bg-(--page) text-sm font-normal text-(--tx) shadow-none">View More <i class="bi bi-chevron-down"></i></button>
+    </section>
+    <!-- End Reviews -->
+
+    <script src="./main.js"></script>
+
+
 </body>
 </html>
