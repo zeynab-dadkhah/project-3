@@ -438,5 +438,61 @@
         "price": "$349",
         "image": "../asset/products/airpod-2.png"
     }
+],
+"smartwatchProducts": [
+    {
+        "brand": "Apple",
+        "title": "Apple Watch Series 9 GPS 41mm Starlight Aluminium Case",
+        "price": "$399",
+        "image": "../asset/discount/watch.png"
+    },
+    {
+        "brand": "Samsung",
+        "title": "Samsung Galaxy Watch6 Classic 47mm Black",
+        "price": "$369",
+        "image": "../asset/products/smartwhatch.png"
+    },
+    {
+        "brand": "Apple",
+        "title": "Apple Watch Ultra 2 GPS 49mm Titanium Case",
+        "price": "$799",
+        "image": "../asset/products/whatch.png"
+    },
+    {
+        "brand": "Apple",
+        "title": "Apple Watch SE GPS 44mm Midnight Aluminium Case",
+        "price": "$249",
+        "image": "../asset/discount/watch.png"
+    },
+    {
+        "brand": "Garmin",
+        "title": "Garmin Venu 3 Slate Stainless Steel",
+        "price": "$449",
+        "image": "../asset/products/whatch-2.png"
+    },
+    {
+        "brand": "Xiaomi",
+        "title": "Xiaomi Watch S3 Black",
+        "price": "$129",
+        "image": "../asset/products/smar twhtach.png"
+    },
+    {
+        "brand": "Huawei",
+        "title": "Huawei Watch GT 4 46mm Brown",
+        "price": "$249",
+        "image": "../asset/products/smartwhatch.png"
+    },
+    {
+        "brand": "Fitbit",
+        "title": "Fitbit Sense 2 Shadow Gray",
+        "price": "$199",
+        "image": "../asset/products/whatch-2.png"
+    },
+    {
+        "brand": "Amazfit",
+        "title": "Amazfit GTR 4 Superspeed Black",
+        "price": "$179",
+        "image": "../asset/products/whatch.png"
+    }
 ]
 }
