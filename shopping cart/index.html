@@ -10,7 +10,310 @@
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css">
     <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
 </head>
-<body>
+<!-- رنگ هر تم اینجا تعریف شده:
+گروه اول = تم دیفالت
+ گروه دوم (blue) تم ابی
+ گروه سوم (green) = تم سبز
+    -->
+
+<body class="bg-(--page)
+    [--search:#F5F5F5] [--nav:#A4A4A4] [--act:#000000]
+    [--tx:#000000] [--sub:#909090] [--bar:#2E2E2E]
+    [--bartx:#BFBFBF] [--barhv:#FFFFFF] [--sep:#6B6B6B]
+    [--hero:#211C24] [--tag:#6F6F6F] [--dsub:#909090]
+    [--hbd:#909090] [--soft1:#EDEDED] [--vis:#353535]
+    [--soft2:#FAFAFA] [--item:#EDEDED] [--page:#FFFFFF]
+    [--card:#F6F6F6] [--buy:#000000] [--t2:#F9F9F9]
+    [--t3:#EAEAEA] [--t4:#2C2C2C] [--g1:#171717]
+    [--g2:#2C2C2C] [--g3:#2E2E2E] [--sumsub:#787878]
+    [--sumbtn:#2C2C2C] [--foot:#000000]
+
+    [&.blue]:[--search:#EFF6FF] [&.blue]:[--nav:#64748B] [&.blue]:[--act:#2563EB]
+    [&.blue]:[--tx:#14213D] [&.blue]:[--sub:#64748B] [&.blue]:[--bar:#2563EB]
+    [&.blue]:[--bartx:#FFFFFF] [&.blue]:[--barhv:#14213D] [&.blue]:[--sep:#38BDF8]
+    [&.blue]:[--hero:#14213D] [&.blue]:[--tag:#38BDF8] [&.blue]:[--dsub:#EFF6FF]
+    [&.blue]:[--hbd:#38BDF8] [&.blue]:[--soft1:#EFF6FF] [&.blue]:[--vis:#2563EB]
+    [&.blue]:[--soft2:#FFFFFF] [&.blue]:[--item:#EFF6FF] [&.blue]:[--page:#EFF6FF]
+    [&.blue]:[--card:#FFFFFF] [&.blue]:[--buy:#2563EB] [&.blue]:[--t2:#EFF6FF]
+    [&.blue]:[--t3:#DBEAFE] [&.blue]:[--t4:#2563EB] [&.blue]:[--g1:#14213D]
+    [&.blue]:[--g2:#2563EB] [&.blue]:[--g3:#38BDF8] [&.blue]:[--sumsub:#EFF6FF]
+    [&.blue]:[--sumbtn:transparent] [&.blue]:[--foot:#14213D]
+
+    [&.green]:[--search:#ECFDF5] [&.green]:[--nav:#64748B] [&.green]:[--act:#10B981]
+    [&.green]:[--tx:#164E45] [&.green]:[--sub:#64748B] [&.green]:[--bar:#10B981]
+    [&.green]:[--bartx:#164E45] [&.green]:[--barhv:#FFFFFF] [&.green]:[--sep:#164E45]
+    [&.green]:[--hero:#164E45] [&.green]:[--tag:#10B981] [&.green]:[--dsub:#ECFDF5]
+    [&.green]:[--hbd:#10B981] [&.green]:[--soft1:#ECFDF5] [&.green]:[--vis:#164E45]
+    [&.green]:[--soft2:#FFFFFF] [&.green]:[--item:#ECFDF5] [&.green]:[--page:#ECFDF5]
+    [&.green]:[--card:#FFFFFF] [&.green]:[--buy:#10B981] [&.green]:[--t2:#ECFDF5]
+    [&.green]:[--t3:#D1FAE5] [&.green]:[--t4:#164E45] [&.green]:[--g1:#164E45]
+    [&.green]:[--g2:#164E45] [&.green]:[--g3:#10B981] [&.green]:[--sumsub:#ECFDF5]
+    [&.green]:[--sumbtn:transparent] [&.green]:[--foot:#164E45]
+">
+    <!-- Start Header -->
+    <header
+        class="top relative mx-auto flex h-23 w-full max-w-360 items-center justify-between gap-3 bg-white px-4 md:px-8 lg:h-22 xl:px-40">
+
+        <a href="#" class="logo block h-8 w-24 shrink-0">
+            <img src="../asset/logo/Logo (1).png" alt="">
+        </a>
+
+        <!-- دکمه همبرگری: بدون جاوا با peer-checked کار می‌کنه (فقط زیر lg دیده می‌شه) -->
+        <input id="menuToggle" type="checkbox" class="peer hidden">
+        <label for="menuToggle" class="burger cursor-pointer text-4xl text-(--tx) lg:hidden"><i
+                class="bi bi-list"></i></label>
+
+        <div
+            class="panel absolute inset-x-0 top-full z-20 hidden flex-col gap-6 bg-white p-4 shadow-lg peer-checked:flex md:px-8 lg:static lg:flex lg:flex-1 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:p-0 lg:shadow-none">
+
+            <label
+                class="search flex h-14 w-full items-center gap-3 rounded-lg bg-(--search) px-4 lg:max-w-108.25">
+                <i class="bi bi-search text-base text-(--nav)"></i>
+                <input type="search" placeholder="Search"
+                    class="w-full  border-0 bg-transparent text-sm text-(--tx) outline-none placeholder:text-(--nav)">
+            </label>
+
+            <div class="links lg:shrink-0">
+                <nav>
+                    <ul class="flex flex-col gap-4 text-base text-(--nav) lg:flex-row lg:gap-10">
+                        <li><a href="../home/index.html" class="text-(--act)">Home</a></li>
+                        <li><a href="#" class="hover:text-(--act)">About</a></li>
+                        <li><a href="#" class="hover:text-(--act)">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-(--act)">Blog</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <ul class="icons  flex items-center gap-7 text-2xl text-(--tx) lg:shrink-0">
+                <li><a href="#" class="fav"><i class="bi bi-heart"></i></a></li>
+                <li><a href="#" class="cart"><i class="bi bi-cart2"></i></a></li>
+                <li><a href="#" class="user"><i class="bi bi-person"></i></a></li>
+                <li class="dropdown dropdown-end">
+                    <div tabindex="0" role="button" class="btn btn-sm">
+                        Theme
+                        <svg width="12px" height="12px" class="inline-block h-2 w-2 fill-current opacity-60"
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048">
+                            <path d="M1799 349l242 241-1017 1017L7 590l242-241 775 775 775-775z"></path>
+                        </svg>
+                    </div>
+                    <ul tabindex="-1" class="dropdown-content bg-base-300 rounded-box z-10 w-52 p-2 shadow-2xl">
+                        <li><input type="radio" name="theme-dropdown"
+                                class="defBtn w-full btn btn-sm btn-block btn-ghost justify-start"
+                                aria-label="Default" value="default" checked></li>
+                        <li><input type="radio" name="theme-dropdown"
+                                class="blueBtn w-full btn btn-sm btn-block btn-ghost justify-start" aria-label="Blue"
+                                value="blue"></li>
+                        <li><input type="radio" name="theme-dropdown"
+                                class="greenBtn w-full btn btn-sm btn-block btn-ghost justify-start"
+                                aria-label="Green" value="green"></li>
+                    </ul>
+                </li>
+            </ul>
+
+        </div>
+
+    </header>
+    <!-- End Header -->
+
+    <!-- Start Categories (توی موبایل نیست) -->
+    <div class="Categories hidden h-12 w-full overflow-x-auto bg-(--bar) md:block">
+        <nav class="h-full min-w-max">
+            <ul class="flex h-full items-center justify-center px-4 text-base text-(--bartx) xl:px-0">
+                <li class="flex h-6 shrink-0 items-center px-5 first:pl-0 last:pr-0 not-first:border-l not-first:border-(--sep) xl:px-12">
+                    <a href="#" class="flex items-center gap-2 hover:text-(--barhv)">
+                        <i class="bi bi-phone text-xl"></i>
+                        Phones
+                    </a>
+                </li>
+
+                <li class="flex h-6 shrink-0 items-center px-5 first:pl-0 last:pr-0 not-first:border-l not-first:border-(--sep) xl:px-12">
+                    <a href="#" class="flex items-center gap-2 hover:text-(--barhv)">
+                        <i class="bi bi-display text-xl"></i>
+                        Computers
+                    </a>
+                </li>
+
+                <li class="flex h-6 shrink-0 items-center px-5 first:pl-0 last:pr-0 not-first:border-l not-first:border-(--sep) xl:px-12">
+                    <a href="#" class="flex items-center gap-2 hover:text-(--barhv)">
+                        <i class="bi bi-smartwatch text-xl"></i>
+                        Smart Watches
+                    </a>
+                </li>
+
+                <li class="flex h-6 shrink-0 items-center px-5 first:pl-0 last:pr-0 not-first:border-l not-first:border-(--sep) xl:px-12">
+                    <a href="#" class="flex items-center gap-2 hover:text-(--barhv)">
+                        <i class="bi bi-camera text-xl"></i>
+                        Cameras
+                    </a>
+                </li>
+
+                <li class="flex h-6 shrink-0 items-center px-5 first:pl-0 last:pr-0 not-first:border-l not-first:border-(--sep) xl:px-12">
+                    <a href="#" class="flex items-center gap-2 hover:text-(--barhv)">
+                        <i class="bi bi-headphones text-xl"></i>
+                        Headphones
+                    </a>
+                </li>
+
+                <li class="flex h-6 shrink-0 items-center px-5 first:pl-0 last:pr-0 not-first:border-l not-first:border-(--sep) xl:px-12">
+                    <a href="#" class="flex items-center gap-2 hover:text-(--barhv)">
+                        <i class="bi bi-controller text-xl"></i>
+                        Gaming
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- End Categories -->
+
+    <!-- Start Cart -->
+    <main class="cart mx-auto grid w-full max-w-360 grid-cols-1 gap-y-10 px-4 pt-12 pb-12 md:px-8 lg:grid-cols-2 lg:gap-x-12 xl:px-40 xl:pt-16 xl:pb-18">
+
+        <!-- لیست محصولات: همه با کلاس hide شروع می‌شن و جاوا نشونشون می‌ده -->
+        <section class="items">
+            <h1 class="ttl text-2xl leading-8 font-medium text-(--tx)">Shopping Cart</h1>
+
+            <p class="empty mt-6 text-sm text-(--sub) [&.hide]:hidden">Your cart is empty</p>
+
+            <ul class="cartList mt-4 md:mt-0">
+                <li class="iphone hide grid grid-cols-[64px_1fr_auto] items-center gap-x-4 gap-y-3 border-0 py-6 md:flex md:h-[200px] md:gap-0 md:py-0 [&.hide]:hidden [&:not(.hide)~&:not(.hide)]:border-t [&:not(.hide)~&:not(.hide)]:border-(--sep)/25">
+                    <figure class="pic row-span-2 size-16 shrink-0 md:size-20"><img src="../asset/products/Iphone 14 pro 1.png" alt="Apple iPhone 14 Pro Max 128Gb Deep Purple" class="h-full w-full object-contain"></figure>
+
+                    <div class="info min-w-0 md:ml-6 md:flex-1">
+                        <h3 class="name text-sm leading-6 text-(--tx)">Apple iPhone 14 Pro Max 128Gb Deep Purple</h3>
+                        <p class="code mt-1 text-xs text-(--sub)">#25139526913984</p>
+                    </div>
+
+                    <div class="qty col-start-2 row-start-2 flex items-center gap-3 text-(--tx) md:w-[95px] md:shrink-0">
+                        <button class="minus cursor-pointer"><i class="bi bi-dash"></i></button>
+                        <span class="num grid h-8 w-10 place-items-center rounded-md border border-(--sep)/25 text-sm">1</span>
+                        <button class="plus cursor-pointer"><i class="bi bi-plus"></i></button>
+                    </div>
+
+                    <p class="price col-start-3 row-start-2 text-right text-xl font-medium text-(--tx) md:ml-6 md:w-20">$1399</p>
+
+                    <button class="del col-start-3 row-start-1 cursor-pointer justify-self-end text-lg text-(--tx) md:ml-8"><i class="bi bi-x-lg"></i></button>
+                </li>
+                <li class="airpods hide grid grid-cols-[64px_1fr_auto] items-center gap-x-4 gap-y-3 border-0 py-6 md:flex md:h-[200px] md:gap-0 md:py-0 [&.hide]:hidden [&:not(.hide)~&:not(.hide)]:border-t [&:not(.hide)~&:not(.hide)]:border-(--sep)/25">
+                    <figure class="pic row-span-2 size-16 shrink-0 md:size-20"><img src="../asset/discount/headphone.png" alt="AirPods Max Silver" class="h-full w-full object-contain"></figure>
+
+                    <div class="info min-w-0 md:ml-6 md:flex-1">
+                        <h3 class="name text-sm leading-6 text-(--tx)">AirPods Max Silver</h3>
+                        <p class="code mt-1 text-xs text-(--sub)">#53459358345</p>
+                    </div>
+
+                    <div class="qty col-start-2 row-start-2 flex items-center gap-3 text-(--tx) md:w-[95px] md:shrink-0">
+                        <button class="minus cursor-pointer"><i class="bi bi-dash"></i></button>
+                        <span class="num grid h-8 w-10 place-items-center rounded-md border border-(--sep)/25 text-sm">1</span>
+                        <button class="plus cursor-pointer"><i class="bi bi-plus"></i></button>
+                    </div>
+
+                    <p class="price col-start-3 row-start-2 text-right text-xl font-medium text-(--tx) md:ml-6 md:w-20">$549</p>
+
+                    <button class="del col-start-3 row-start-1 cursor-pointer justify-self-end text-lg text-(--tx) md:ml-8"><i class="bi bi-x-lg"></i></button>
+                </li>
+                <li class="watch hide grid grid-cols-[64px_1fr_auto] items-center gap-x-4 gap-y-3 border-0 py-6 md:flex md:h-[200px] md:gap-0 md:py-0 [&.hide]:hidden [&:not(.hide)~&:not(.hide)]:border-t [&:not(.hide)~&:not(.hide)]:border-(--sep)/25">
+                    <figure class="pic row-span-2 size-16 shrink-0 md:size-20"><img src="../asset/discount/watch.png" alt="Apple Watch Series 9 GPS 41mm Starlight Aluminium" class="h-full w-full object-contain"></figure>
+
+                    <div class="info min-w-0 md:ml-6 md:flex-1">
+                        <h3 class="name text-sm leading-6 text-(--tx)">Apple Watch Series 9 GPS 41mm Starlight Aluminium</h3>
+                        <p class="code mt-1 text-xs text-(--sub)">#63632324</p>
+                    </div>
+
+                    <div class="qty col-start-2 row-start-2 flex items-center gap-3 text-(--tx) md:w-[95px] md:shrink-0">
+                        <button class="minus cursor-pointer"><i class="bi bi-dash"></i></button>
+                        <span class="num grid h-8 w-10 place-items-center rounded-md border border-(--sep)/25 text-sm">1</span>
+                        <button class="plus cursor-pointer"><i class="bi bi-plus"></i></button>
+                    </div>
+
+                    <p class="price col-start-3 row-start-2 text-right text-xl font-medium text-(--tx) md:ml-6 md:w-20">$399</p>
+
+                    <button class="del col-start-3 row-start-1 cursor-pointer justify-self-end text-lg text-(--tx) md:ml-8"><i class="bi bi-x-lg"></i></button>
+                </li>
+            </ul>
+        </section>
+
+        <!-- خلاصه سفارش -->
+        <section class="summary h-fit rounded-xl border border-(--sep)/20 px-6 pt-12 pb-14 md:px-10 xl:px-16">
+            <h2 class="ttl text-xl leading-8 font-medium text-(--tx)">Order Summary</h2>
+
+            <label for="promo" class="mt-8 block text-xs leading-4 text-(--tx)">Discount code / Promo code</label>
+            <input id="promo" type="text" placeholder="Code" class="promo mt-2 h-14 w-full rounded-lg border border-(--sep)/25 bg-transparent px-4 text-xs text-(--tx) outline-none placeholder:text-(--sub)">
+
+            <label for="bonus" class="mt-6 block text-xs leading-4 text-(--tx)">Your bonus card number</label>
+            <div class="bonus mt-2 flex h-14 w-full items-center gap-2 rounded-lg border border-(--sep)/25 pr-4 pl-4">
+                <input id="bonus" type="text" placeholder="Enter Card Number" class="min-w-0 flex-1 border-0 bg-transparent text-xs text-(--tx) outline-none placeholder:text-(--sub)">
+                <button class="apply btn h-8 min-h-0 rounded-md border border-(--act) bg-transparent px-4 text-xs font-normal text-(--tx) shadow-none">Apply</button>
+            </div>
+
+            <ul class="sums mt-7 text-sm">
+                <li class="flex justify-between leading-6 font-medium text-(--tx)"><span>Subtotal</span><span class="subtotal">$2347</span></li>
+                <li class="mt-6 flex justify-between leading-6 text-(--sub)"><span>Estimated Tax</span><span class="tax font-medium text-(--tx)">$50</span></li>
+                <li class="mt-4 flex justify-between leading-6 text-(--sub)"><span>Estimated shipping &amp; Handling</span><span class="ship font-medium text-(--tx)">$29</span></li>
+                <li class="mt-6 flex justify-between leading-6 font-medium text-(--tx)"><span>Total</span><span class="total">$2426</span></li>
+            </ul>
+
+            <button class="checkout btn mt-13 h-14 w-full rounded-lg border-0 bg-(--buy) text-sm font-normal text-white shadow-none">Checkout</button>
+        </section>
+
+    </main>
+    <!-- End Cart -->
+
+    <!-- Start Footer -->
+
+    <footer
+        class="foot bg-(--foot) px-4 py-[51px] text-white md:px-8 xl:px-[max(160px,calc(50%-560px))] xl:py-[102px]">
+
+        <div
+            class="cols grid grid-cols-1 justify-items-center gap-8 text-center md:grid-cols-3 md:justify-items-start md:text-left xl:grid-cols-[497px_329px_1fr] xl:gap-0">
+            <section class="about flex flex-col items-center md:items-start">
+                <a href="#" class="logo block h-8 w-24">
+                    <img src="../asset/featur/Logooooo.png" alt="">
+                </a>
+                <p class="txt mt-5 max-w-96 text-sm leading-6 md:mt-2.5">We are a residential interior design firm
+                    located in
+                    Portland. Our boutique-studio offers more than</p>
+            </section>
+
+            <nav class="srv">
+                <h3 class="ttl text-base leading-6 font-semibold">Services</h3>
+                <ul class="mt-1 text-sm leading-[34px] xl:leading-8">
+                    <li><a href="#">Bonus program</a></li>
+                    <li><a href="#">Gift cards</a></li>
+                    <li><a href="#">Credit and payment</a></li>
+                    <li><a href="#">Service contracts</a></li>
+                    <li><a href="#">Non-cash account</a></li>
+                    <li><a href="#">Payment</a></li>
+                </ul>
+            </nav>
+
+            <nav class="help">
+                <h3 class="ttl text-base leading-6 font-semibold">Assistance to the buyer</h3>
+                <ul class="mt-1 text-sm leading-[34px] xl:leading-8">
+                    <li><a href="#">Find an order</a></li>
+                    <li><a href="#">Terms of delivery</a></li>
+                    <li><a href="#">Exchange and return of goods</a></li>
+                    <li><a href="#">Guarantee</a></li>
+                    <li><a href="#">Frequently asked questions</a></li>
+                    <li><a href="#">Terms of use of the site</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <nav class="social mt-8 flex justify-center gap-7 text-2xl md:justify-start xl:mt-6 xl:gap-[34px] xl:text-lg">
+            <a href="#" class="tw"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="fb"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="tt"><i class="bi bi-tiktok"></i></a>
+            <a href="#" class="ig"><i class="bi bi-instagram"></i></a>
+        </nav>
+
+    </footer>
+
+
+    <!-- End Footer -->
+
+    <script src="./main.js"></script>
+
     
 </body>
 </html>

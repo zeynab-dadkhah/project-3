@@ -93,3 +93,14 @@ fetchRelatedProducts();
 
 
 
+let addBtn = document.querySelector(".actions .cart")
+
+addBtn.addEventListener("click", function () {
+    let cart = JSON.parse(localStorage.getItem("cart")) || {}
+
+    if (!cart.watch) {
+        cart.watch = 1
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart))
+})

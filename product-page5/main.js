@@ -91,3 +91,17 @@ let fetchRelatedProducts = async () => {
 };
 
 fetchRelatedProducts();
+
+
+
+let addBtn = document.querySelector(".actions .cart")
+
+addBtn.addEventListener("click", function () {
+    let cart = JSON.parse(localStorage.getItem("cart")) || {}
+
+    if (!cart.airpods) {
+        cart.airpods = 1
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart))
+})
