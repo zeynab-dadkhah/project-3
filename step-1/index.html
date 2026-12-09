@@ -112,8 +112,110 @@
     </header>
     <!-- End Header -->
 
- 
+  <!-- Start Categories (توی موبایل نیست) -->
+    <div class="Categories hidden h-12 w-full overflow-x-auto bg-(--bar) md:block">
+        <nav class="h-full min-w-max">
+            <ul class="flex h-full items-center justify-center px-4 text-base text-(--bartx) xl:px-0">
+                
+            </ul>
+        </nav>
+    </div>
 
-       
+    <!-- End Categories -->
+
+
+    <!-- Start Address -->
+    <main class="address mx-auto w-full max-w-360 px-4 pt-10 pb-16 md:px-8 xl:px-40">
+
+        <!-- مراحل -->
+        <ol class="wizard flex items-center justify-between gap-4 md:gap-8">
+            <li class="address stage flex items-center gap-2 text-(--tx)">
+                <i class="bi bi-geo-alt-fill text-2xl md:text-3xl"></i>
+                <div>
+                    <p class="text-xs leading-4">Step 1</p>
+                    <p class="text-sm leading-5 font-medium md:text-base md:leading-6">Address</p>
+                </div>
+            </li>
+            <li class="line hidden h-0 flex-1 border-t border-dashed border-(--sep) md:block" aria-hidden="true"></li>
+            <li class="shipping stage flex items-center gap-2 text-(--tx) opacity-30">
+                <i class="bi bi-truck text-2xl md:text-3xl"></i>
+                <div>
+                    <p class="text-xs leading-4">Step 2</p>
+                    <p class="text-sm leading-5 font-medium md:text-base md:leading-6">Shipping</p>
+                </div>
+            </li>
+            <li class="line hidden h-0 flex-1 border-t border-dashed border-(--sep) md:block" aria-hidden="true"></li>
+            <li class="payment stage flex items-center gap-2 text-(--tx) opacity-30">
+                <i class="bi bi-credit-card-fill text-2xl md:text-3xl"></i>
+                <div>
+                    <p class="text-xs leading-4">Step 3</p>
+                    <p class="text-sm leading-5 font-medium md:text-base md:leading-6">Payment</p>
+                </div>
+            </li>
+        </ol>
+
+        <!-- لیست آدرس‌ها -->
+        <section class="chooser mt-12 md:mt-16">
+            <h1 class="ttl text-base leading-6 font-medium text-(--tx)">Select Address</h1>
+
+            <ul class="addrList mt-4 flex flex-col gap-6">
+                <li class="addr flex min-h-36 items-start gap-3 bg-[#F4F4F4] py-[30px] pr-6 pl-4 in-[.blue]:bg-white in-[.green]:bg-white md:h-36 md:pr-8 md:pl-8">
+                    <input type="radio" name="address" id="a1" aria-label="2118 Thornridge" class="radio size-6 shrink-0 border-(--tx) text-(--tx)" checked>
+
+                    <label for="a1" class="info flex-1 cursor-pointer">
+                        <p class="flex items-center gap-3 text-base leading-6 text-(--tx)">
+                            <span class="name">2118 Thornridge</span>
+                            <span class="kind rounded-sm bg-black px-2 text-[10px] leading-4 font-medium text-white">HOME</span>
+                        </p>
+                        <p class="street mt-3 text-sm leading-5 text-(--tx)">2118 Thornridge Cir. Syracuse, Connecticut 35624</p>
+                        <p class="phone mt-2 text-sm leading-5 text-(--tx)">(209) 555-0104</p>
+                    </label>
+
+                    <div class="acts flex items-center self-center gap-4 text-base text-(--tx) md:gap-6 md:pr-2">
+                        <button class="edit cursor-pointer" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>
+                        <button class="del cursor-pointer" aria-label="Delete"><i class="bi bi-x-lg"></i></button>
+                    </div>
+                </li>
+                <li class="addr flex min-h-36 items-start gap-3 bg-[#F4F4F4] py-[30px] pr-6 pl-4 in-[.blue]:bg-white in-[.green]:bg-white md:h-36 md:pr-8 md:pl-8">
+                    <input type="radio" name="address" id="a2" aria-label="Headoffice" class="radio size-6 shrink-0 border-(--tx) text-(--tx)">
+
+                    <label for="a2" class="info flex-1 cursor-pointer">
+                        <p class="flex items-center gap-3 text-base leading-6 text-(--tx)">
+                            <span class="name">Headoffice</span>
+                            <span class="kind rounded-sm bg-black px-2 text-[10px] leading-4 font-medium text-white">OFFICE</span>
+                        </p>
+                        <p class="street mt-3 text-sm leading-5 text-(--tx)">2715 Ash Dr. San Jose, South Dakota 83475</p>
+                        <p class="phone mt-2 text-sm leading-5 text-(--tx)">(704) 555-0127</p>
+                    </label>
+
+                    <div class="acts flex items-center self-center gap-4 text-base text-(--tx) md:gap-6 md:pr-2">
+                        <button class="edit cursor-pointer" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>
+                        <button class="del cursor-pointer" aria-label="Delete"><i class="bi bi-x-lg"></i></button>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="addNew relative mt-14 h-14 border-t border-(--sep)/25">
+                <button class="add absolute top-0 left-1/2 flex -translate-x-1/2 -translate-y-3 cursor-pointer flex-col items-center gap-1 bg-(--page) px-3 text-xs leading-4 text-(--tx)">
+                    <i class="bi bi-plus-circle-fill text-2xl leading-6"></i>
+                    Add New Address
+                </button>
+            </div>
+        </section>
+
+        <!-- دکمه‌ها -->
+        <div class="btns mt-10 flex justify-end gap-3 md:gap-6">
+            <button class="back btn h-16 flex-1 rounded-lg border border-(--act) bg-transparent text-base font-medium text-(--tx) shadow-none md:w-[205px] md:flex-none">Back</button>
+            <button class="next btn h-16 flex-1 rounded-lg border-0 bg-(--buy) text-base font-medium text-white shadow-none md:w-[205px] md:flex-none">Next</button>
+        </div>
+
+    </main>
+    <!-- End Address -->
+
+
+
+
+
+       <script src="./main.js"></script>
 </body>
 </html>
