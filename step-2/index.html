@@ -123,7 +123,76 @@
     <!-- End Categories -->
 
 
+  <!-- Start Shipping -->
+    <main class="shipping mx-auto w-full max-w-360 px-4 pt-10 pb-16 md:px-8 xl:px-40">
 
+        <!-- مراحل -->
+        <ol class="wizard flex items-center justify-between gap-4 md:gap-8">
+            <li class="address stage flex items-center gap-2 text-(--tx) opacity-30">
+                <i class="bi bi-geo-alt-fill text-2xl md:text-3xl"></i>
+                <div>
+                    <p class="text-xs leading-4">Step 1</p>
+                    <p class="text-sm leading-5 font-medium md:text-base md:leading-6">Address</p>
+                </div>
+            </li>
+            <li class="line hidden h-0 flex-1 border-t border-dashed border-(--sep) md:block" aria-hidden="true"></li>
+            <li class="shipping stage flex items-center gap-2 text-(--tx)">
+                <i class="bi bi-truck-front-fill text-2xl md:text-3xl"></i>
+                <div>
+                    <p class="text-xs leading-4">Step 2</p>
+                    <p class="text-sm leading-5 font-medium md:text-base md:leading-6">Shipping</p>
+                </div>
+            </li>
+            <li class="line hidden h-0 flex-1 border-t border-dashed border-(--sep) md:block" aria-hidden="true"></li>
+            <li class="payment stage flex items-center gap-2 text-(--tx) opacity-30">
+                <i class="bi bi-credit-card-fill text-2xl md:text-3xl"></i>
+                <div>
+                    <p class="text-xs leading-4">Step 3</p>
+                    <p class="text-sm leading-5 font-medium md:text-base md:leading-6">Payment</p>
+                </div>
+            </li>
+        </ol>
+
+        <!-- روش ارسال -->
+        <section class="chooser mt-12 md:mt-16">
+            <h1 class="ttl text-base leading-6 font-medium text-(--tx)">Shipment Method</h1>
+
+            <ul class="methods mt-4 flex flex-col gap-4">
+                <li>
+                    <label class="opt grid min-h-18 cursor-pointer grid-cols-[24px_1fr_auto] items-center gap-x-4 rounded-lg border border-(--sep)/25 px-6 py-3 text-(--sub) has-checked:text-(--tx) md:h-18 md:grid-cols-[24px_84px_1fr_auto] md:py-0">
+                        <input type="radio" name="shipment" id="free" class="radio row-span-2 size-6 border-(--tx) text-(--tx) md:row-span-1" checked>
+                        <span class="cost col-start-2 text-sm leading-5">Free</span>
+                        <span class="desc col-start-2 text-sm leading-5 md:col-start-3">Regular shipment</span>
+                        <span class="date col-start-3 row-span-2 row-start-1 text-right text-sm leading-5 md:col-start-4 md:row-span-1">17 Oct, 2023</span>
+                    </label>
+                </li>
+                <li>
+                    <label class="opt grid min-h-18 cursor-pointer grid-cols-[24px_1fr_auto] items-center gap-x-4 rounded-lg border border-(--sep)/25 px-6 py-3 text-(--sub) has-checked:text-(--tx) md:h-18 md:grid-cols-[24px_84px_1fr_auto] md:py-0">
+                        <input type="radio" name="shipment" id="fast" class="radio row-span-2 size-6 border-(--tx) text-(--tx) md:row-span-1">
+                        <span class="cost col-start-2 text-sm leading-5">$8.50</span>
+                        <span class="desc col-start-2 text-sm leading-5 md:col-start-3">Get your delivery as soon as possible</span>
+                        <span class="date col-start-3 row-span-2 row-start-1 text-right text-sm leading-5 md:col-start-4 md:row-span-1">1 Oct, 2023</span>
+                    </label>
+                </li>
+                <li>
+                    <label class="opt grid min-h-18 cursor-pointer grid-cols-[24px_1fr_auto] items-center gap-x-4 rounded-lg border border-(--sep)/25 px-6 py-3 text-(--sub) has-checked:text-(--tx) md:h-18 md:grid-cols-[24px_84px_1fr_auto] md:py-0">
+                        <input type="radio" name="shipment" id="later" class="radio row-span-2 size-6 border-(--tx) text-(--tx) md:row-span-1">
+                        <span class="cost col-start-2 text-sm leading-5">Schedule</span>
+                        <span class="desc col-start-2 text-sm leading-5 md:col-start-3">Pick a date when you want to get your delivery</span>
+                        <button type="button" class="pick col-start-3 row-span-2 row-start-1 flex cursor-pointer items-center gap-1 text-sm leading-5 md:col-start-4 md:row-span-1">Select Date <i class="bi bi-chevron-down text-xs"></i></button>
+                    </label>
+                </li>
+            </ul>
+        </section>
+
+        <!-- دکمه‌ها -->
+        <div class="btns mt-16 flex justify-end gap-3 md:mt-56 md:gap-6">
+            <button class="back btn h-16 flex-1 rounded-lg border border-(--act) bg-transparent text-base font-medium text-(--tx) shadow-none md:w-[205px] md:flex-none">Back</button>
+            <button class="next btn h-16 flex-1 rounded-lg border-0 bg-(--buy) text-base font-medium text-white shadow-none md:w-[205px] md:flex-none">Next</button>
+        </div>
+
+    </main>
+    <!-- End Shipping -->
 
 
 
